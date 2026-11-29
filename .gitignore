@@ -13,3 +13,7 @@ venv/
 *.zip
 *.sha256
 作业三要求.md
+
+# Editable report sources stay local
+report/report.md
+report/report.docx

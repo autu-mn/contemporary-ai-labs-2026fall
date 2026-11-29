@@ -58,8 +58,6 @@ python scripts/structure_experiments.py train --experiment A1 --seed 42 --epochs
 │   ├── test_experiment.py
 │   └── test_structure_experiments.py
 ├── report/
-│   ├── report.md                 # 可编辑报告正文
-│   ├── report.docx               # Word 报告
 │   ├── report.pdf                # 正式 PDF 报告
 │   ├── figures/                  # 报告使用的十张图
 │   ├── summary.json              # 结构、鲁棒性和错误转换汇总
@@ -195,6 +193,4 @@ R0 将 12 项扰动平均准确率提高 18.17 个百分点，同时保持 94.38
 
 ## 正式报告
 
-- [Markdown 正文](report/report.md)
-- [Word 报告](report/report.docx)
 - [PDF 报告](report/report.pdf)
