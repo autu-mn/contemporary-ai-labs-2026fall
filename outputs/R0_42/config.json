@@ -1,0 +1,22 @@
+{
+  "experiment": "R0",
+  "seed": 42,
+  "epochs": 100,
+  "batch": 128,
+  "target": null,
+  "split_sha256": "db5c490666442137b47a17a10820615793ee00fed578e619e2fe45a79e628a15",
+  "source_sha256": "93633de1e45996b3a7d7d98df21173bf7a57b1702fa825d50b85624dec534994",
+  "lr": 0.05,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "eta_min": 0.001,
+  "workers": 4,
+  "precision": "float32",
+  "normalization": [
+    0.5,
+    0.5
+  ],
+  "kd_temperature": 4,
+  "kd_weight": 0.5,
+  "label_smoothing": 0.0
+}

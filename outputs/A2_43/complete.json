@@ -1,0 +1,7 @@
+{
+  "epochs": 100,
+  "best_accuracy": 0.9128000140190125,
+  "best_loss": 0.2749066948890686,
+  "checkpoint_sha256": "b1de61eb5545cfbf292df6150ff336e87514a3629036d2ec9c74e11ebc1dd7da",
+  "parameters": 291672
+}

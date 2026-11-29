@@ -1,0 +1,15 @@
+# Runtime datasets and temporary files. Experiment outputs are submitted.
+data/
+tmp/
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local packaging artifacts
+*.zip
+*.sha256
+作业三要求.md

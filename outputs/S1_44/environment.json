@@ -1,0 +1,6 @@
+{
+  "python": "3.10.22",
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "gpu": "NVIDIA RTX 6000D"
+}

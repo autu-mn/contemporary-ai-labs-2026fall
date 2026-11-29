@@ -1,0 +1,68 @@
+{
+  "time": 1795696451.4086618,
+  "runs": [
+    [
+      "S0",
+      42
+    ],
+    [
+      "S0",
+      43
+    ],
+    [
+      "S0",
+      44
+    ],
+    [
+      "S1",
+      42
+    ],
+    [
+      "S1",
+      43
+    ],
+    [
+      "S1",
+      44
+    ],
+    [
+      "A1",
+      42
+    ],
+    [
+      "A1",
+      43
+    ],
+    [
+      "A1",
+      44
+    ],
+    [
+      "A2",
+      42
+    ],
+    [
+      "A2",
+      43
+    ],
+    [
+      "A2",
+      44
+    ]
+  ],
+  "checkpoints": {
+    "S0_42": "eb55a981ff60d01d62f7057ad3cfdd7096e7a48b7e3715c0e0b5b479dc168114",
+    "S0_43": "c93f5d944311afe60868dccbc78f15c7a88cf47911faebdd550b78052c62916b",
+    "S0_44": "3e10df715e2d9691093f4511e2151b9410563d0ee00c7d7ba2a4e201e9a068e1",
+    "S1_42": "ee17a861956b42546989a13ae3915eee2b966391c1a543728eeff4c426af5378",
+    "S1_43": "e9c246ff1e4f993fcca4b7ca41cb8d7fb7a2abc0514b09660bcd098108fa0b8d",
+    "S1_44": "58d73f29fe3094b3139e5477e8b226bf4c559aa08b9d580a05942fe68beeeb6c",
+    "A1_42": "058948d47012e0d4d1b7b8b9de0ce0a0c0e904e51fdfb65842f23dc5c8ff7274",
+    "A1_43": "bcfee2893368737b246976e95c90b186a880c958ec601c9301bb5f0ad7aa2362",
+    "A1_44": "259108a6c74f2b80c597cb671e76d63e97743f1fe6494d9557812b9e3b8cb83d",
+    "A2_42": "39017d95c57cd175db5e7b0e8d91da8f70303c1b62f38af85adccac490b94aa6",
+    "A2_43": "b1de61eb5545cfbf292df6150ff336e87514a3629036d2ec9c74e11ebc1dd7da",
+    "A2_44": "d75f5a38aba0b5c7bfc3d94b2996bdc59edfa7e10e38bc2d79a237bcfe80c233"
+  },
+  "note": "All architecture checkpoints were selected by validation data before test evaluation."
+}

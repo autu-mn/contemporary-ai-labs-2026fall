@@ -1,0 +1,19 @@
+{
+  "experiment": "S1",
+  "seed": 44,
+  "epochs": 100,
+  "batch": 128,
+  "split_protocol": "structure_45000_5000",
+  "split_sha256": "51c4dc10715f16a9316059388b0d7e98d68828e16b3a0b6d1776f3ec9ab2e13e",
+  "source_sha256": "a751c66fa7c8699f7772777138bedd7815a1e56a15de27230645d8f950d4a5bd",
+  "lr": 0.05,
+  "momentum": 0.9,
+  "weight_decay": 0.0005,
+  "eta_min": 0.001,
+  "workers": 4,
+  "precision": "float32",
+  "normalization": [
+    0.5,
+    0.5
+  ]
+}

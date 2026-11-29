@@ -1,0 +1,59 @@
+{
+  "structure": {
+    "runs": [
+      [
+        "S0",
+        42
+      ],
+      [
+        "S0",
+        43
+      ],
+      [
+        "S0",
+        44
+      ],
+      [
+        "S1",
+        42
+      ],
+      [
+        "S1",
+        43
+      ],
+      [
+        "S1",
+        44
+      ],
+      [
+        "A1",
+        42
+      ],
+      [
+        "A1",
+        43
+      ],
+      [
+        "A1",
+        44
+      ],
+      [
+        "A2",
+        42
+      ],
+      [
+        "A2",
+        43
+      ],
+      [
+        "A2",
+        44
+      ]
+    ],
+    "train_size": 45000,
+    "validation_size": 5000,
+    "split": "outputs/split_structure.json"
+  },
+  "test_size": 10000,
+  "note": "New checkpoints are selected only with their recorded validation split."
+}
