@@ -1,0 +1,18 @@
+{
+  "name": "R2_gru",
+  "seed": 44,
+  "params": {
+    "total": 7562000,
+    "embedding": 2048000,
+    "non_embedding": 5514000
+  },
+  "best_epoch": 38,
+  "best_val_bleu4": 38.8954856172992,
+  "epochs_run": 40,
+  "diverged": false,
+  "train_time_total": 691.0594687461853,
+  "train_time_to_best": 656.4138700962067,
+  "epoch_time_mean": 17.27648671865463,
+  "tokens_per_sec_mean": 25652.065559706447,
+  "peak_mem_mb": 1251.81884765625
+}

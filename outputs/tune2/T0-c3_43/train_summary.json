@@ -1,0 +1,18 @@
+{
+  "name": "T0-c3",
+  "seed": 43,
+  "params": {
+    "total": 7586624,
+    "embedding": 2048000,
+    "non_embedding": 5538624
+  },
+  "best_epoch": 32,
+  "best_val_bleu4": 40.59311451759227,
+  "epochs_run": 37,
+  "diverged": false,
+  "train_time_total": 427.4960377216339,
+  "train_time_to_best": 368.85849618911743,
+  "epoch_time_mean": 11.553946965449565,
+  "tokens_per_sec_mean": 38436.6444018896,
+  "peak_mem_mb": 1803.70458984375
+}

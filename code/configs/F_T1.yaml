@@ -1,0 +1,28 @@
+name: F_T1
+data:
+  artifact: spm8000
+  src: de
+  tgt: en
+model:
+  type: transformer_custom
+  d_model: 256
+  nhead: 8
+  num_encoder_layers: 3
+  num_decoder_layers: 3
+  dim_feedforward: 1024
+  dropout: 0.2
+  norm_first: false
+  pos_type: sin
+train:
+  batch_size: 128
+  lr: 0.001
+  betas:
+  - 0.9
+  - 0.98
+  weight_decay: 0.0
+  scheduler: noam
+  warmup: 1000
+  clip: 1.0
+  label_smoothing: 0.2
+  max_epochs: 60
+  patience: 5

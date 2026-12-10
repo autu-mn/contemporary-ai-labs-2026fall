@@ -1,0 +1,6 @@
+- Eine Gruppe von Männern lädt Baumwolle auf einen Lastwagen
+  - ▁Eine ▁Gruppe ▁von ▁Männern ▁lä dt ▁Baum w olle ▁auf ▁einen ▁Lastwagen
+- Ein Mann schläft in einem grünen Raum auf einem Sofa.
+  - ▁Ein ▁Mann ▁schläft ▁in ▁einem ▁grünen ▁Raum ▁auf ▁einem ▁Sofa .
+- Ein Junge mit Kopfhörern sitzt auf den Schultern einer Frau.
+  - ▁Ein ▁Junge ▁mit ▁Kopfhörern ▁sitzt ▁auf ▁den ▁Schultern ▁einer ▁Frau .

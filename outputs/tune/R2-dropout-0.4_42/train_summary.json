@@ -1,0 +1,18 @@
+{
+  "name": "R2-dropout-0.4",
+  "seed": 42,
+  "params": {
+    "total": 7642272,
+    "embedding": 2048000,
+    "non_embedding": 5594272
+  },
+  "best_epoch": 33,
+  "best_val_bleu4": 38.55064430920591,
+  "epochs_run": 38,
+  "diverged": false,
+  "train_time_total": 711.1055810451508,
+  "train_time_to_best": 617.2407765388489,
+  "epoch_time_mean": 18.713304764346073,
+  "tokens_per_sec_mean": 23714.550220622525,
+  "peak_mem_mb": 1240.69970703125
+}

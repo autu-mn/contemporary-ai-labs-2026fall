@@ -1,0 +1,18 @@
+{
+  "name": "T0-warmup-2000",
+  "seed": 42,
+  "params": {
+    "total": 7586624,
+    "embedding": 2048000,
+    "non_embedding": 5538624
+  },
+  "best_epoch": 16,
+  "best_val_bleu4": 39.242714252468595,
+  "epochs_run": 21,
+  "diverged": false,
+  "train_time_total": 239.3000340461731,
+  "train_time_to_best": 184.18426752090454,
+  "epoch_time_mean": 11.395239716484433,
+  "tokens_per_sec_mean": 38946.358325226545,
+  "peak_mem_mb": 1800.5322265625
+}

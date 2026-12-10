@@ -1,0 +1,15 @@
+code/scripts/train.py --config code/configs/F_R1.yaml --seed 42
+code/scripts/train.py --config code/configs/F_R2.yaml --seed 42
+code/scripts/train.py --config code/configs/F_R0.yaml --seed 42
+code/scripts/train.py --config code/configs/F_T0.yaml --seed 42
+code/scripts/train.py --config code/configs/F_T1.yaml --seed 42
+code/scripts/train.py --config code/configs/F_R1.yaml --seed 43
+code/scripts/train.py --config code/configs/F_R2.yaml --seed 43
+code/scripts/train.py --config code/configs/F_R0.yaml --seed 43
+code/scripts/train.py --config code/configs/F_T0.yaml --seed 43
+code/scripts/train.py --config code/configs/F_T1.yaml --seed 43
+code/scripts/train.py --config code/configs/F_R1.yaml --seed 44
+code/scripts/train.py --config code/configs/F_R2.yaml --seed 44
+code/scripts/train.py --config code/configs/F_R0.yaml --seed 44
+code/scripts/train.py --config code/configs/F_T0.yaml --seed 44
+code/scripts/train.py --config code/configs/F_T1.yaml --seed 44

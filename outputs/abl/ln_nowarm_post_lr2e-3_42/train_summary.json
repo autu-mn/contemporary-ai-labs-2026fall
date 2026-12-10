@@ -1,0 +1,18 @@
+{
+  "name": "ln_nowarm_post_lr2e-3",
+  "seed": 42,
+  "params": {
+    "total": 7586624,
+    "embedding": 2048000,
+    "non_embedding": 5538624
+  },
+  "best_epoch": 1,
+  "best_val_bleu4": 5.479715385964949e-230,
+  "epochs_run": 6,
+  "diverged": false,
+  "train_time_total": 73.51075863838196,
+  "train_time_to_best": 13.647057294845581,
+  "epoch_time_mean": 12.251793106396994,
+  "tokens_per_sec_mean": 36258.61680705957,
+  "peak_mem_mb": 1909.8662109375
+}

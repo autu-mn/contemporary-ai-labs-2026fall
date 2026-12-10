@@ -1,0 +1,18 @@
+{
+  "name": "T0-lr-5e-4",
+  "seed": 42,
+  "params": {
+    "total": 7586624,
+    "embedding": 2048000,
+    "non_embedding": 5538624
+  },
+  "best_epoch": 16,
+  "best_val_bleu4": 38.813177768750826,
+  "epochs_run": 21,
+  "diverged": false,
+  "train_time_total": 240.65964913368225,
+  "train_time_to_best": 183.04501819610596,
+  "epoch_time_mean": 11.459983292080107,
+  "tokens_per_sec_mean": 38698.73121315715,
+  "peak_mem_mb": 1800.5322265625
+}

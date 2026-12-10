@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 数据集与预训练模型不进仓库，也不进提交压缩包
+data/
+models/
+artifacts/
+
+# 模型权重
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+outputs/**/logs/
+dist/
+report_draft.html

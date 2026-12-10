@@ -1,0 +1,18 @@
+{
+  "name": "T0-shape-4x224",
+  "seed": 42,
+  "params": {
+    "total": 7449280,
+    "embedding": 1792000,
+    "non_embedding": 5657280
+  },
+  "best_epoch": 19,
+  "best_val_bleu4": 39.077399313052624,
+  "epochs_run": 24,
+  "diverged": false,
+  "train_time_total": 305.82459115982056,
+  "train_time_to_best": 242.9337215423584,
+  "epoch_time_mean": 12.742691298325857,
+  "tokens_per_sec_mean": 35206.210700152915,
+  "peak_mem_mb": 1953.958984375
+}

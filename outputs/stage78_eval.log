@@ -1,0 +1,273 @@
+=== stage: decode ===
+[start 0] gpu5 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 1 --alpha 0.0 --ckpt best.pt --n
+[start 1] gpu7 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 3 --alpha 0.0 --ckpt best.pt --n
+[done 0] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 1 --alpha 0.0 --ckpt best.pt --n
+[done 1] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 3 --alpha 0.0 --ckpt best.pt --n
+[start 2] gpu5 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 3 --alpha 0.6 --ckpt best.pt --n
+[start 3] gpu7 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 3 --alpha 1.0 --ckpt best.pt --n
+[done 2] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 3 --alpha 0.6 --ckpt best.pt --n
+[done 3] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 3 --alpha 1.0 --ckpt best.pt --n
+[start 4] gpu5 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 5 --alpha 0.0 --ckpt best.pt --n
+[start 5] gpu7 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 5 --alpha 0.6 --ckpt best.pt --n
+[done 4] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 5 --alpha 0.0 --ckpt best.pt --n
+[done 5] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 5 --alpha 0.6 --ckpt best.pt --n
+[start 6] gpu5 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 5 --alpha 1.0 --ckpt best.pt --n
+[start 7] gpu7 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 10 --alpha 0.0 --ckpt best.pt --
+[done 6] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 5 --alpha 1.0 --ckpt best.pt --n
+[start 8] gpu5 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 10 --alpha 0.6 --ckpt best.pt --
+[done 7] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 10 --alpha 0.0 --ckpt best.pt --
+[done 8] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 10 --alpha 0.6 --ckpt best.pt --
+[start 9] gpu5 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 10 --alpha 1.0 --ckpt best.pt --
+[start 10] gpu7 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 1 --alpha 0.0 --ckpt avg.pt --no
+[done 10] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 1 --alpha 0.0 --ckpt avg.pt --no
+[start 11] gpu7 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 3 --alpha 0.0 --ckpt avg.pt --no
+[done 9] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 10 --alpha 1.0 --ckpt best.pt --
+[done 11] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 3 --alpha 0.0 --ckpt avg.pt --no
+[start 12] gpu5 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 3 --alpha 0.6 --ckpt avg.pt --no
+[start 13] gpu7 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 3 --alpha 1.0 --ckpt avg.pt --no
+[done 12] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 3 --alpha 0.6 --ckpt avg.pt --no
+[done 13] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 3 --alpha 1.0 --ckpt avg.pt --no
+[start 14] gpu5 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 5 --alpha 0.0 --ckpt avg.pt --no
+[start 15] gpu7 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 5 --alpha 0.6 --ckpt avg.pt --no
+[done 14] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 5 --alpha 0.0 --ckpt avg.pt --no
+[done 15] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 5 --alpha 0.6 --ckpt avg.pt --no
+[start 16] gpu5 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 5 --alpha 1.0 --ckpt avg.pt --no
+[start 17] gpu7 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 10 --alpha 0.0 --ckpt avg.pt --n
+[done 16] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 5 --alpha 1.0 --ckpt avg.pt --no
+[done 17] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 10 --alpha 0.0 --ckpt avg.pt --n
+[start 18] gpu5 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 10 --alpha 0.6 --ckpt avg.pt --n
+[start 19] gpu7 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 10 --alpha 1.0 --ckpt avg.pt --n
+[done 18] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 10 --alpha 0.6 --ckpt avg.pt --n
+[done 19] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split valid --beam 10 --alpha 1.0 --ckpt avg.pt --n
+[start 20] gpu5 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 1 --alpha 0.0 --ckpt best.pt --n
+[start 21] gpu7 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 3 --alpha 0.0 --ckpt best.pt --n
+[done 20] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 1 --alpha 0.0 --ckpt best.pt --n
+[done 21] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 3 --alpha 0.0 --ckpt best.pt --n
+[start 22] gpu5 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 3 --alpha 0.6 --ckpt best.pt --n
+[start 23] gpu7 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 3 --alpha 1.0 --ckpt best.pt --n
+[done 22] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 3 --alpha 0.6 --ckpt best.pt --n
+[done 23] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 3 --alpha 1.0 --ckpt best.pt --n
+[start 24] gpu5 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 5 --alpha 0.0 --ckpt best.pt --n
+[start 25] gpu7 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 5 --alpha 0.6 --ckpt best.pt --n
+[done 24] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 5 --alpha 0.0 --ckpt best.pt --n
+[done 25] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 5 --alpha 0.6 --ckpt best.pt --n
+[start 26] gpu5 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 5 --alpha 1.0 --ckpt best.pt --n
+[start 27] gpu7 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 10 --alpha 0.0 --ckpt best.pt --
+[done 26] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 5 --alpha 1.0 --ckpt best.pt --n
+[done 27] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 10 --alpha 0.0 --ckpt best.pt --
+[start 28] gpu5 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 10 --alpha 0.6 --ckpt best.pt --
+[start 29] gpu7 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 10 --alpha 1.0 --ckpt best.pt --
+[done 28] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 10 --alpha 0.6 --ckpt best.pt --
+[done 29] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 10 --alpha 1.0 --ckpt best.pt --
+[start 30] gpu5 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 1 --alpha 0.0 --ckpt avg.pt --no
+[start 31] gpu7 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 3 --alpha 0.0 --ckpt avg.pt --no
+[done 30] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 1 --alpha 0.0 --ckpt avg.pt --no
+[done 31] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 3 --alpha 0.0 --ckpt avg.pt --no
+[start 32] gpu5 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 3 --alpha 0.6 --ckpt avg.pt --no
+[start 33] gpu7 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 3 --alpha 1.0 --ckpt avg.pt --no
+[done 32] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 3 --alpha 0.6 --ckpt avg.pt --no
+[done 33] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 3 --alpha 1.0 --ckpt avg.pt --no
+[start 34] gpu5 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 5 --alpha 0.0 --ckpt avg.pt --no
+[start 35] gpu7 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 5 --alpha 0.6 --ckpt avg.pt --no
+[done 34] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 5 --alpha 0.0 --ckpt avg.pt --no
+[done 35] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 5 --alpha 0.6 --ckpt avg.pt --no
+[start 36] gpu5 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 5 --alpha 1.0 --ckpt avg.pt --no
+[start 37] gpu7 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 10 --alpha 0.0 --ckpt avg.pt --n
+[done 36] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 5 --alpha 1.0 --ckpt avg.pt --no
+[done 37] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 10 --alpha 0.0 --ckpt avg.pt --n
+[start 38] gpu5 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 10 --alpha 0.6 --ckpt avg.pt --n
+[start 39] gpu7 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 10 --alpha 1.0 --ckpt avg.pt --n
+[done 38] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 10 --alpha 0.6 --ckpt avg.pt --n
+[done 39] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split valid --beam 10 --alpha 1.0 --ckpt avg.pt --n
+[start 40] gpu5 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 1 --alpha 0.0 --ckpt best.pt --n
+[start 41] gpu7 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 3 --alpha 0.0 --ckpt best.pt --n
+[done 40] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 1 --alpha 0.0 --ckpt best.pt --n
+[done 41] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 3 --alpha 0.0 --ckpt best.pt --n
+[start 42] gpu5 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 3 --alpha 0.6 --ckpt best.pt --n
+[start 43] gpu7 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 3 --alpha 1.0 --ckpt best.pt --n
+[done 42] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 3 --alpha 0.6 --ckpt best.pt --n
+[done 43] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 3 --alpha 1.0 --ckpt best.pt --n
+[start 44] gpu5 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 5 --alpha 0.0 --ckpt best.pt --n
+[start 45] gpu7 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 5 --alpha 0.6 --ckpt best.pt --n
+[done 44] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 5 --alpha 0.0 --ckpt best.pt --n
+[done 45] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 5 --alpha 0.6 --ckpt best.pt --n
+[start 46] gpu5 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 5 --alpha 1.0 --ckpt best.pt --n
+[start 47] gpu7 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 10 --alpha 0.0 --ckpt best.pt --
+[done 46] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 5 --alpha 1.0 --ckpt best.pt --n
+[done 47] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 10 --alpha 0.0 --ckpt best.pt --
+[start 48] gpu5 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 10 --alpha 0.6 --ckpt best.pt --
+[start 49] gpu7 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 10 --alpha 1.0 --ckpt best.pt --
+[done 49] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 10 --alpha 1.0 --ckpt best.pt --
+[start 50] gpu7 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 1 --alpha 0.0 --ckpt avg.pt --no
+[done 48] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 10 --alpha 0.6 --ckpt best.pt --
+[done 50] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 1 --alpha 0.0 --ckpt avg.pt --no
+[start 51] gpu5 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 3 --alpha 0.0 --ckpt avg.pt --no
+[start 52] gpu7 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 3 --alpha 0.6 --ckpt avg.pt --no
+[done 51] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 3 --alpha 0.0 --ckpt avg.pt --no
+[done 52] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 3 --alpha 0.6 --ckpt avg.pt --no
+[start 53] gpu5 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 3 --alpha 1.0 --ckpt avg.pt --no
+[start 54] gpu7 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 5 --alpha 0.0 --ckpt avg.pt --no
+[done 53] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 3 --alpha 1.0 --ckpt avg.pt --no
+[done 54] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 5 --alpha 0.0 --ckpt avg.pt --no
+[start 55] gpu5 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 5 --alpha 0.6 --ckpt avg.pt --no
+[start 56] gpu7 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 5 --alpha 1.0 --ckpt avg.pt --no
+[done 55] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 5 --alpha 0.6 --ckpt avg.pt --no
+[done 56] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 5 --alpha 1.0 --ckpt avg.pt --no
+[start 57] gpu5 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 10 --alpha 0.0 --ckpt avg.pt --n
+[start 58] gpu7 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 10 --alpha 0.6 --ckpt avg.pt --n
+[done 57] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 10 --alpha 0.0 --ckpt avg.pt --n
+[done 58] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 10 --alpha 0.6 --ckpt avg.pt --n
+[start 59] gpu5 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 10 --alpha 1.0 --ckpt avg.pt --n
+[start 60] gpu7 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 1 --alpha 0.0 --ckpt best.pt --n
+[done 59] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split valid --beam 10 --alpha 1.0 --ckpt avg.pt --n
+[done 60] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 1 --alpha 0.0 --ckpt best.pt --n
+[start 61] gpu5 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 3 --alpha 0.0 --ckpt best.pt --n
+[start 62] gpu7 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 3 --alpha 0.6 --ckpt best.pt --n
+[done 61] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 3 --alpha 0.0 --ckpt best.pt --n
+[done 62] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 3 --alpha 0.6 --ckpt best.pt --n
+[start 63] gpu5 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 3 --alpha 1.0 --ckpt best.pt --n
+[start 64] gpu7 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 5 --alpha 0.0 --ckpt best.pt --n
+[done 63] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 3 --alpha 1.0 --ckpt best.pt --n
+[done 64] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 5 --alpha 0.0 --ckpt best.pt --n
+[start 65] gpu5 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 5 --alpha 0.6 --ckpt best.pt --n
+[start 66] gpu7 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 5 --alpha 1.0 --ckpt best.pt --n
+[done 65] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 5 --alpha 0.6 --ckpt best.pt --n
+[done 66] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 5 --alpha 1.0 --ckpt best.pt --n
+[start 67] gpu5 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 10 --alpha 0.0 --ckpt best.pt --
+[start 68] gpu7 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 10 --alpha 0.6 --ckpt best.pt --
+[done 67] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 10 --alpha 0.0 --ckpt best.pt --
+[done 68] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 10 --alpha 0.6 --ckpt best.pt --
+[start 69] gpu5 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 10 --alpha 1.0 --ckpt best.pt --
+[start 70] gpu7 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 1 --alpha 0.0 --ckpt avg.pt --no
+[done 70] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 1 --alpha 0.0 --ckpt avg.pt --no
+[start 71] gpu7 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 3 --alpha 0.0 --ckpt avg.pt --no
+[done 69] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 10 --alpha 1.0 --ckpt best.pt --
+[start 72] gpu5 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 3 --alpha 0.6 --ckpt avg.pt --no
+[done 71] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 3 --alpha 0.0 --ckpt avg.pt --no
+[start 73] gpu7 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 3 --alpha 1.0 --ckpt avg.pt --no
+[done 72] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 3 --alpha 0.6 --ckpt avg.pt --no
+[start 74] gpu5 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 5 --alpha 0.0 --ckpt avg.pt --no
+[done 73] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 3 --alpha 1.0 --ckpt avg.pt --no
+[start 75] gpu7 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 5 --alpha 0.6 --ckpt avg.pt --no
+[done 74] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 5 --alpha 0.0 --ckpt avg.pt --no
+[done 75] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 5 --alpha 0.6 --ckpt avg.pt --no
+[start 76] gpu5 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 5 --alpha 1.0 --ckpt avg.pt --no
+[start 77] gpu7 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 10 --alpha 0.0 --ckpt avg.pt --n
+[done 76] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 5 --alpha 1.0 --ckpt avg.pt --no
+[done 77] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 10 --alpha 0.0 --ckpt avg.pt --n
+[start 78] gpu5 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 10 --alpha 0.6 --ckpt avg.pt --n
+[start 79] gpu7 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 10 --alpha 1.0 --ckpt avg.pt --n
+[done 78] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 10 --alpha 0.6 --ckpt avg.pt --n
+[done 79] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split valid --beam 10 --alpha 1.0 --ckpt avg.pt --n
+[start 80] gpu5 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 1 --alpha 0.0 --ckpt best.pt --n
+[start 81] gpu7 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 3 --alpha 0.0 --ckpt best.pt --n
+[done 80] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 1 --alpha 0.0 --ckpt best.pt --n
+[done 81] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 3 --alpha 0.0 --ckpt best.pt --n
+[start 82] gpu5 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 3 --alpha 0.6 --ckpt best.pt --n
+[start 83] gpu7 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 3 --alpha 1.0 --ckpt best.pt --n
+[done 82] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 3 --alpha 0.6 --ckpt best.pt --n
+[done 83] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 3 --alpha 1.0 --ckpt best.pt --n
+[start 84] gpu5 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 5 --alpha 0.0 --ckpt best.pt --n
+[start 85] gpu7 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 5 --alpha 0.6 --ckpt best.pt --n
+[done 84] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 5 --alpha 0.0 --ckpt best.pt --n
+[done 85] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 5 --alpha 0.6 --ckpt best.pt --n
+[start 86] gpu5 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 5 --alpha 1.0 --ckpt best.pt --n
+[start 87] gpu7 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 10 --alpha 0.0 --ckpt best.pt --
+[done 86] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 5 --alpha 1.0 --ckpt best.pt --n
+[start 88] gpu5 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 10 --alpha 0.6 --ckpt best.pt --
+[done 87] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 10 --alpha 0.0 --ckpt best.pt --
+[start 89] gpu7 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 10 --alpha 1.0 --ckpt best.pt --
+[done 88] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 10 --alpha 0.6 --ckpt best.pt --
+[start 90] gpu5 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 1 --alpha 0.0 --ckpt avg.pt --no
+[done 89] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 10 --alpha 1.0 --ckpt best.pt --
+[start 91] gpu7 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 3 --alpha 0.0 --ckpt avg.pt --no
+[done 90] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 1 --alpha 0.0 --ckpt avg.pt --no
+[start 92] gpu5 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 3 --alpha 0.6 --ckpt avg.pt --no
+[done 91] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 3 --alpha 0.0 --ckpt avg.pt --no
+[start 93] gpu7 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 3 --alpha 1.0 --ckpt avg.pt --no
+[done 92] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 3 --alpha 0.6 --ckpt avg.pt --no
+[start 94] gpu5 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 5 --alpha 0.0 --ckpt avg.pt --no
+[done 93] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 3 --alpha 1.0 --ckpt avg.pt --no
+[done 94] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 5 --alpha 0.0 --ckpt avg.pt --no
+[start 95] gpu5 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 5 --alpha 0.6 --ckpt avg.pt --no
+[start 96] gpu7 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 5 --alpha 1.0 --ckpt avg.pt --no
+[done 96] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 5 --alpha 1.0 --ckpt avg.pt --no
+[start 97] gpu7 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 10 --alpha 0.0 --ckpt avg.pt --n
+[done 95] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 5 --alpha 0.6 --ckpt avg.pt --no
+[start 98] gpu5 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 10 --alpha 0.6 --ckpt avg.pt --n
+[done 97] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 10 --alpha 0.0 --ckpt avg.pt --n
+[start 99] gpu7 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 10 --alpha 1.0 --ckpt avg.pt --n
+[done 98] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 10 --alpha 0.6 --ckpt avg.pt --n
+[done 99] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split valid --beam 10 --alpha 1.0 --ckpt avg.pt --n
+=== stage: test ===
+[start 0] gpu5 code/scripts/evaluate.py --run outputs/F_R0_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 1] gpu7 code/scripts/evaluate.py --run outputs/F_R0_42 --split test --beam 3 --alpha 1.0 --ckpt avg.pt --tag
+[done 0] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 1] rc=0 code/scripts/evaluate.py --run outputs/F_R0_42 --split test --beam 3 --alpha 1.0 --ckpt avg.pt --tag
+[start 2] gpu5 code/scripts/evaluate.py --run outputs/F_R0_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 3] gpu7 code/scripts/evaluate.py --run outputs/F_R0_43 --split test --beam 3 --alpha 1.0 --ckpt avg.pt --tag
+[done 2] rc=0 code/scripts/evaluate.py --run outputs/F_R0_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 3] rc=0 code/scripts/evaluate.py --run outputs/F_R0_43 --split test --beam 3 --alpha 1.0 --ckpt avg.pt --tag
+[start 4] gpu5 code/scripts/evaluate.py --run outputs/F_R0_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 5] gpu7 code/scripts/evaluate.py --run outputs/F_R0_44 --split test --beam 3 --alpha 1.0 --ckpt avg.pt --tag
+[done 4] rc=0 code/scripts/evaluate.py --run outputs/F_R0_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 5] rc=0 code/scripts/evaluate.py --run outputs/F_R0_44 --split test --beam 3 --alpha 1.0 --ckpt avg.pt --tag
+[start 6] gpu5 code/scripts/probe.py --run outputs/F_R0_42 --split test --ckpt avg.pt
+[start 7] gpu7 code/scripts/evaluate.py --run outputs/F_R1_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 6] rc=0 code/scripts/probe.py --run outputs/F_R0_42 --split test --ckpt avg.pt
+[start 8] gpu5 code/scripts/evaluate.py --run outputs/F_R1_42 --split test --beam 10 --alpha 0.6 --ckpt avg.pt --ta
+[done 7] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 9] gpu7 code/scripts/evaluate.py --run outputs/F_R1_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 8] rc=0 code/scripts/evaluate.py --run outputs/F_R1_42 --split test --beam 10 --alpha 0.6 --ckpt avg.pt --ta
+[start 10] gpu5 code/scripts/evaluate.py --run outputs/F_R1_43 --split test --beam 10 --alpha 0.6 --ckpt avg.pt --ta
+[done 9] rc=0 code/scripts/evaluate.py --run outputs/F_R1_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 11] gpu7 code/scripts/evaluate.py --run outputs/F_R1_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 10] rc=0 code/scripts/evaluate.py --run outputs/F_R1_43 --split test --beam 10 --alpha 0.6 --ckpt avg.pt --ta
+[start 12] gpu5 code/scripts/evaluate.py --run outputs/F_R1_44 --split test --beam 10 --alpha 0.6 --ckpt avg.pt --ta
+[done 11] rc=0 code/scripts/evaluate.py --run outputs/F_R1_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 13] gpu7 code/scripts/probe.py --run outputs/F_R1_42 --split test --ckpt avg.pt
+[done 12] rc=0 code/scripts/evaluate.py --run outputs/F_R1_44 --split test --beam 10 --alpha 0.6 --ckpt avg.pt --ta
+[done 13] rc=0 code/scripts/probe.py --run outputs/F_R1_42 --split test --ckpt avg.pt
+[start 14] gpu5 code/scripts/evaluate.py --run outputs/F_R2_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 15] gpu7 code/scripts/evaluate.py --run outputs/F_R2_42 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --ta
+[done 14] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 15] rc=0 code/scripts/evaluate.py --run outputs/F_R2_42 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --ta
+[start 16] gpu5 code/scripts/evaluate.py --run outputs/F_R2_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 17] gpu7 code/scripts/evaluate.py --run outputs/F_R2_43 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --ta
+[done 16] rc=0 code/scripts/evaluate.py --run outputs/F_R2_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 17] rc=0 code/scripts/evaluate.py --run outputs/F_R2_43 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --ta
+[start 18] gpu5 code/scripts/evaluate.py --run outputs/F_R2_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 19] gpu7 code/scripts/evaluate.py --run outputs/F_R2_44 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --ta
+[done 18] rc=0 code/scripts/evaluate.py --run outputs/F_R2_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 19] rc=0 code/scripts/evaluate.py --run outputs/F_R2_44 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --ta
+[start 20] gpu5 code/scripts/probe.py --run outputs/F_R2_42 --split test --ckpt avg.pt
+[start 21] gpu7 code/scripts/evaluate.py --run outputs/F_T0_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 20] rc=0 code/scripts/probe.py --run outputs/F_R2_42 --split test --ckpt avg.pt
+[start 22] gpu5 code/scripts/evaluate.py --run outputs/F_T0_42 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --ta
+[done 21] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 23] gpu7 code/scripts/evaluate.py --run outputs/F_T0_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 22] rc=0 code/scripts/evaluate.py --run outputs/F_T0_42 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --ta
+[start 24] gpu5 code/scripts/evaluate.py --run outputs/F_T0_43 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --ta
+[done 23] rc=0 code/scripts/evaluate.py --run outputs/F_T0_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 24] rc=0 code/scripts/evaluate.py --run outputs/F_T0_43 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --ta
+[start 25] gpu5 code/scripts/evaluate.py --run outputs/F_T0_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 26] gpu7 code/scripts/evaluate.py --run outputs/F_T0_44 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --ta
+[done 25] rc=0 code/scripts/evaluate.py --run outputs/F_T0_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 27] gpu5 code/scripts/probe.py --run outputs/F_T0_42 --split test --ckpt avg.pt
+[done 26] rc=0 code/scripts/evaluate.py --run outputs/F_T0_44 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --ta
+[done 27] rc=0 code/scripts/probe.py --run outputs/F_T0_42 --split test --ckpt avg.pt
+[start 28] gpu5 code/scripts/evaluate.py --run outputs/F_T1_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 29] gpu7 code/scripts/evaluate.py --run outputs/F_T1_42 --split test --beam 1 --alpha 0.0 --ckpt best.pt --ta
+[done 28] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 30] gpu5 code/scripts/evaluate.py --run outputs/F_T1_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 29] rc=0 code/scripts/evaluate.py --run outputs/F_T1_42 --split test --beam 1 --alpha 0.0 --ckpt best.pt --ta
+[start 31] gpu7 code/scripts/evaluate.py --run outputs/F_T1_43 --split test --beam 1 --alpha 0.0 --ckpt best.pt --ta
+[done 30] rc=0 code/scripts/evaluate.py --run outputs/F_T1_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 32] gpu5 code/scripts/evaluate.py --run outputs/F_T1_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[done 31] rc=0 code/scripts/evaluate.py --run outputs/F_T1_43 --split test --beam 1 --alpha 0.0 --ckpt best.pt --ta
+[done 32] rc=0 code/scripts/evaluate.py --run outputs/F_T1_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+[start 33] gpu5 code/scripts/evaluate.py --run outputs/F_T1_44 --split test --beam 1 --alpha 0.0 --ckpt best.pt --ta
+[start 34] gpu7 code/scripts/probe.py --run outputs/F_T1_42 --split test --ckpt best.pt
+[done 33] rc=0 code/scripts/evaluate.py --run outputs/F_T1_44 --split test --beam 1 --alpha 0.0 --ckpt best.pt --ta
+[done 34] rc=0 code/scripts/probe.py --run outputs/F_T1_42 --split test --ckpt best.pt
+ALLDONE

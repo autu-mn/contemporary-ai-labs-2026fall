@@ -1,0 +1,18 @@
+{
+  "name": "R1-c3",
+  "seed": 43,
+  "params": {
+    "total": 7668416,
+    "embedding": 2048000,
+    "non_embedding": 5620416
+  },
+  "best_epoch": 26,
+  "best_val_bleu4": 38.43346736360106,
+  "epochs_run": 31,
+  "diverged": false,
+  "train_time_total": 1219.5583744049072,
+  "train_time_to_best": 1024.480546951294,
+  "epoch_time_mean": 39.34059272273894,
+  "tokens_per_sec_mean": 11271.344004929644,
+  "peak_mem_mb": 1140.83154296875
+}

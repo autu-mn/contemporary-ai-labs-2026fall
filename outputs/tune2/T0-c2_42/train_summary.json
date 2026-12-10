@@ -1,0 +1,18 @@
+{
+  "name": "T0-c2",
+  "seed": 42,
+  "params": {
+    "total": 7586624,
+    "embedding": 2048000,
+    "non_embedding": 5538624
+  },
+  "best_epoch": 31,
+  "best_val_bleu4": 41.72996371864367,
+  "epochs_run": 36,
+  "diverged": false,
+  "train_time_total": 411.35975790023804,
+  "train_time_to_best": 352.5384373664856,
+  "epoch_time_mean": 11.426659941673279,
+  "tokens_per_sec_mean": 38905.806523447056,
+  "peak_mem_mb": 1800.55615234375
+}

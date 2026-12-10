@@ -1,0 +1,18 @@
+{
+  "name": "T0-c4",
+  "seed": 42,
+  "params": {
+    "total": 7586624,
+    "embedding": 2048000,
+    "non_embedding": 5538624
+  },
+  "best_epoch": 24,
+  "best_val_bleu4": 41.86901500575988,
+  "epochs_run": 29,
+  "diverged": false,
+  "train_time_total": 332.9178385734558,
+  "train_time_to_best": 274.3390769958496,
+  "epoch_time_mean": 11.479925468050201,
+  "tokens_per_sec_mean": 38686.465534913266,
+  "peak_mem_mb": 1800.55615234375
+}

@@ -1,0 +1,18 @@
+{
+  "name": "size_T0_large",
+  "seed": 42,
+  "params": {
+    "total": 15504704,
+    "embedding": 3072000,
+    "non_embedding": 12432704
+  },
+  "best_epoch": 23,
+  "best_val_bleu4": 42.474469937573026,
+  "epochs_run": 28,
+  "diverged": false,
+  "train_time_total": 310.21667861938477,
+  "train_time_to_best": 254.08629655838013,
+  "epoch_time_mean": 11.079167093549456,
+  "tokens_per_sec_mean": 40108.32296193949,
+  "peak_mem_mb": 2341.19091796875
+}

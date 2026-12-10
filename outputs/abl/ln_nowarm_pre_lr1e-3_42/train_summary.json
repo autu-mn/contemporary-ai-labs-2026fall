@@ -1,0 +1,18 @@
+{
+  "name": "ln_nowarm_pre_lr1e-3",
+  "seed": 42,
+  "params": {
+    "total": 7586624,
+    "embedding": 2048000,
+    "non_embedding": 5538624
+  },
+  "best_epoch": 16,
+  "best_val_bleu4": 38.462570981768565,
+  "epochs_run": 21,
+  "diverged": false,
+  "train_time_total": 249.83186793327332,
+  "train_time_to_best": 191.3118817806244,
+  "epoch_time_mean": 11.896755615870157,
+  "tokens_per_sec_mean": 37392.581551875395,
+  "peak_mem_mb": 1909.646484375
+}

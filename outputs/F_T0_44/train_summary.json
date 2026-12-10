@@ -1,0 +1,18 @@
+{
+  "name": "F_T0",
+  "seed": 44,
+  "params": {
+    "total": 7586624,
+    "embedding": 2048000,
+    "non_embedding": 5538624
+  },
+  "best_epoch": 32,
+  "best_val_bleu4": 42.77388230675065,
+  "epochs_run": 37,
+  "diverged": false,
+  "train_time_total": 433.1265161037445,
+  "train_time_to_best": 373.6472718715668,
+  "epoch_time_mean": 11.706122056857959,
+  "tokens_per_sec_mean": 37876.211813052316,
+  "peak_mem_mb": 1800.25146484375
+}

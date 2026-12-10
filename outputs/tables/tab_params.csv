@@ -1,0 +1,6 @@
+模型,结构,总参数(M),非嵌入参数(M)
+R0 RNN,LSTM 双向编码 288×2 / 解码 576，1 层，注意力=none,7.588,5.54
+R1 RNN+Bahdanau,LSTM 双向编码 200×2 / 解码 400，2 层，注意力=bahdanau,7.64,5.592
+R2 RNN+Luong,LSTM 双向编码 200×2 / 解码 400，2 层，注意力=luong,7.479,5.431
+T0 nn.Transformer,d=256，8 头，FFN 1024，3+3 层，Post-LN,7.587,5.539
+T1 自实现 Transformer,d=256，8 头，FFN 1024，3+3 层，Post-LN,7.587,5.539

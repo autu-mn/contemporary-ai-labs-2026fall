@@ -1,0 +1,18 @@
+{
+  "name": "T1",
+  "seed": 43,
+  "params": {
+    "total": 7586624,
+    "embedding": 2048000,
+    "non_embedding": 5538624
+  },
+  "best_epoch": 24,
+  "best_val_bleu4": 38.46663348601784,
+  "epochs_run": 29,
+  "diverged": false,
+  "train_time_total": 352.3554599285126,
+  "train_time_to_best": 290.91495299339294,
+  "epoch_time_mean": 12.150188273396985,
+  "tokens_per_sec_mean": 36545.15217981004,
+  "peak_mem_mb": 1910.2939453125
+}

@@ -1,0 +1,37 @@
+{
+  "R0": {
+    "run": "F_R0",
+    "beam": 3,
+    "alpha": 1.0,
+    "ckpt": "avg.pt",
+    "val_bleu4": 30.921356181268788
+  },
+  "R1": {
+    "run": "F_R1",
+    "beam": 10,
+    "alpha": 0.6,
+    "ckpt": "avg.pt",
+    "val_bleu4": 41.78912531014367
+  },
+  "R2": {
+    "run": "F_R2",
+    "beam": 10,
+    "alpha": 1.0,
+    "ckpt": "avg.pt",
+    "val_bleu4": 43.77486694851233
+  },
+  "T0": {
+    "run": "F_T0",
+    "beam": 10,
+    "alpha": 1.0,
+    "ckpt": "avg.pt",
+    "val_bleu4": 42.14209957084176
+  },
+  "T1": {
+    "run": "F_T1",
+    "beam": 1,
+    "alpha": 0.0,
+    "ckpt": "best.pt",
+    "val_bleu4": 40.90424812791076
+  }
+}

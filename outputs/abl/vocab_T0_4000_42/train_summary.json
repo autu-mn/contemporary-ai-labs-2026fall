@@ -1,0 +1,18 @@
+{
+  "name": "vocab_T0_4000",
+  "seed": 42,
+  "params": {
+    "total": 6558624,
+    "embedding": 1024000,
+    "non_embedding": 5534624
+  },
+  "best_epoch": 22,
+  "best_val_bleu4": 38.10900532088225,
+  "epochs_run": 27,
+  "diverged": false,
+  "train_time_total": 292.38818621635437,
+  "train_time_to_best": 237.07198333740234,
+  "epoch_time_mean": 10.829192082087198,
+  "tokens_per_sec_mean": 44788.16029095271,
+  "peak_mem_mb": 1627.91259765625
+}

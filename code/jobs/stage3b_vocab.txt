@@ -1,0 +1,4 @@
+code/scripts/train.py --config code/configs/T0.yaml --seed 42 --out-root outputs/abl --name vocab_T0_4000 --set data.artifact=spm4000
+code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 42 --out-root outputs/abl --name vocab_R2_4000 --set data.artifact=spm4000
+code/scripts/train.py --config code/configs/T0.yaml --seed 42 --out-root outputs/abl --name vocab_T0_16000 --set data.artifact=spm16000
+code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 42 --out-root outputs/abl --name vocab_R2_16000 --set data.artifact=spm16000

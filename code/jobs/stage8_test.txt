@@ -1,0 +1,35 @@
+code/scripts/evaluate.py --run outputs/F_R0_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_R0_42 --split test --beam 3 --alpha 1.0 --ckpt avg.pt --tag test_final
+code/scripts/evaluate.py --run outputs/F_R0_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_R0_43 --split test --beam 3 --alpha 1.0 --ckpt avg.pt --tag test_final
+code/scripts/evaluate.py --run outputs/F_R0_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_R0_44 --split test --beam 3 --alpha 1.0 --ckpt avg.pt --tag test_final
+code/scripts/probe.py --run outputs/F_R0_42 --split test --ckpt avg.pt
+code/scripts/evaluate.py --run outputs/F_R1_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_R1_42 --split test --beam 10 --alpha 0.6 --ckpt avg.pt --tag test_final
+code/scripts/evaluate.py --run outputs/F_R1_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_R1_43 --split test --beam 10 --alpha 0.6 --ckpt avg.pt --tag test_final
+code/scripts/evaluate.py --run outputs/F_R1_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_R1_44 --split test --beam 10 --alpha 0.6 --ckpt avg.pt --tag test_final
+code/scripts/probe.py --run outputs/F_R1_42 --split test --ckpt avg.pt
+code/scripts/evaluate.py --run outputs/F_R2_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_R2_42 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --tag test_final
+code/scripts/evaluate.py --run outputs/F_R2_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_R2_43 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --tag test_final
+code/scripts/evaluate.py --run outputs/F_R2_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_R2_44 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --tag test_final
+code/scripts/probe.py --run outputs/F_R2_42 --split test --ckpt avg.pt
+code/scripts/evaluate.py --run outputs/F_T0_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_T0_42 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --tag test_final
+code/scripts/evaluate.py --run outputs/F_T0_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_T0_43 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --tag test_final
+code/scripts/evaluate.py --run outputs/F_T0_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_T0_44 --split test --beam 10 --alpha 1.0 --ckpt avg.pt --tag test_final
+code/scripts/probe.py --run outputs/F_T0_42 --split test --ckpt avg.pt
+code/scripts/evaluate.py --run outputs/F_T1_42 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_T1_42 --split test --beam 1 --alpha 0.0 --ckpt best.pt --tag test_final
+code/scripts/evaluate.py --run outputs/F_T1_43 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_T1_43 --split test --beam 1 --alpha 0.0 --ckpt best.pt --tag test_final
+code/scripts/evaluate.py --run outputs/F_T1_44 --split test --beam 1 --alpha 0.0 --tag test_greedy
+code/scripts/evaluate.py --run outputs/F_T1_44 --split test --beam 1 --alpha 0.0 --ckpt best.pt --tag test_final
+code/scripts/probe.py --run outputs/F_T1_42 --split test --ckpt best.pt

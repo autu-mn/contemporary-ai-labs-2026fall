@@ -1,0 +1,18 @@
+{
+  "name": "R2-c1",
+  "seed": 43,
+  "params": {
+    "total": 7642272,
+    "embedding": 2048000,
+    "non_embedding": 5594272
+  },
+  "best_epoch": 24,
+  "best_val_bleu4": 39.37974149482322,
+  "epochs_run": 29,
+  "diverged": false,
+  "train_time_total": 537.8064002990723,
+  "train_time_to_best": 446.30500841140747,
+  "epoch_time_mean": 18.545048286174907,
+  "tokens_per_sec_mean": 23919.915339150943,
+  "peak_mem_mb": 1182.72216796875
+}

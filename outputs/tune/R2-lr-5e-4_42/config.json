@@ -1,0 +1,37 @@
+{
+  "config": {
+    "name": "R2-lr-5e-4",
+    "data": {
+      "artifact": "spm8000",
+      "src": "de",
+      "tgt": "en"
+    },
+    "model": {
+      "type": "rnn",
+      "cell": "lstm",
+      "attention": "luong",
+      "emb_dim": 256,
+      "enc_hidden": 280,
+      "dec_hidden": 560,
+      "num_layers": 1,
+      "dropout": 0.3,
+      "teacher_forcing": 1.0
+    },
+    "train": {
+      "batch_size": 128,
+      "lr": 0.0005,
+      "weight_decay": 0.0,
+      "scheduler": "plateau",
+      "clip": 1.0,
+      "label_smoothing": 0.0,
+      "max_epochs": 40,
+      "patience": 5
+    }
+  },
+  "seed": 42,
+  "params": {
+    "total": 7642272,
+    "embedding": 2048000,
+    "non_embedding": 5594272
+  }
+}

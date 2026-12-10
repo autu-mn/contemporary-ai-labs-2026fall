@@ -1,0 +1,18 @@
+{
+  "name": "R2-ls-0.1",
+  "seed": 42,
+  "params": {
+    "total": 7642272,
+    "embedding": 2048000,
+    "non_embedding": 5594272
+  },
+  "best_epoch": 22,
+  "best_val_bleu4": 39.30639126893638,
+  "epochs_run": 27,
+  "diverged": false,
+  "train_time_total": 497.29079008102417,
+  "train_time_to_best": 403.6660704612732,
+  "epoch_time_mean": 18.4181774104083,
+  "tokens_per_sec_mean": 24104.94756049498,
+  "peak_mem_mb": 1239.99658203125
+}

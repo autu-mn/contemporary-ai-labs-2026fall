@@ -1,0 +1,8 @@
+code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_warm_post_lr1e-3 --set model.norm_first=false train.scheduler=warmup_constant train.warmup=1000 train.lr=1e-3
+code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_warm_post_lr2e-3 --set model.norm_first=false train.scheduler=warmup_constant train.warmup=1000 train.lr=2e-3
+code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_nowarm_post_lr1e-3 --set model.norm_first=false train.scheduler=constant train.warmup=1000 train.lr=1e-3
+code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_nowarm_post_lr2e-3 --set model.norm_first=false train.scheduler=constant train.warmup=1000 train.lr=2e-3
+code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_warm_pre_lr1e-3 --set model.norm_first=true train.scheduler=warmup_constant train.warmup=1000 train.lr=1e-3
+code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_warm_pre_lr2e-3 --set model.norm_first=true train.scheduler=warmup_constant train.warmup=1000 train.lr=2e-3
+code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_nowarm_pre_lr1e-3 --set model.norm_first=true train.scheduler=constant train.warmup=1000 train.lr=1e-3
+code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_nowarm_pre_lr2e-3 --set model.norm_first=true train.scheduler=constant train.warmup=1000 train.lr=2e-3

@@ -1,0 +1,32 @@
+code/scripts/train.py --config code/configs/R0_lstm.yaml --seed 42 --out-root outputs/tune2 --name R0-c1 --set train.max_epochs=60 train.label_smoothing=0.1
+code/scripts/train.py --config code/configs/R0_lstm.yaml --seed 43 --out-root outputs/tune2 --name R0-c1 --set train.max_epochs=60 train.label_smoothing=0.1
+code/scripts/train.py --config code/configs/R0_lstm.yaml --seed 42 --out-root outputs/tune2 --name R0-c2 --set train.max_epochs=60 train.label_smoothing=0.1 model.dropout=0.4
+code/scripts/train.py --config code/configs/R0_lstm.yaml --seed 43 --out-root outputs/tune2 --name R0-c2 --set train.max_epochs=60 train.label_smoothing=0.1 model.dropout=0.4
+code/scripts/train.py --config code/configs/R0_lstm.yaml --seed 42 --out-root outputs/tune2 --name R0-c3 --set train.max_epochs=60 train.label_smoothing=0.1 model.num_layers=2 model.enc_hidden=208 model.dec_hidden=416
+code/scripts/train.py --config code/configs/R0_lstm.yaml --seed 43 --out-root outputs/tune2 --name R0-c3 --set train.max_epochs=60 train.label_smoothing=0.1 model.num_layers=2 model.enc_hidden=208 model.dec_hidden=416
+code/scripts/train.py --config code/configs/R0_lstm.yaml --seed 42 --out-root outputs/tune2 --name R0-c4 --set train.max_epochs=60 train.label_smoothing=0.1 train.batch_size=64
+code/scripts/train.py --config code/configs/R0_lstm.yaml --seed 43 --out-root outputs/tune2 --name R0-c4 --set train.max_epochs=60 train.label_smoothing=0.1 train.batch_size=64
+code/scripts/train.py --config code/configs/R1_lstm.yaml --seed 42 --out-root outputs/tune2 --name R1-c1 --set train.max_epochs=60 train.label_smoothing=0.1
+code/scripts/train.py --config code/configs/R1_lstm.yaml --seed 43 --out-root outputs/tune2 --name R1-c1 --set train.max_epochs=60 train.label_smoothing=0.1
+code/scripts/train.py --config code/configs/R1_lstm.yaml --seed 42 --out-root outputs/tune2 --name R1-c2 --set train.max_epochs=60 train.label_smoothing=0.1 model.num_layers=2 model.enc_hidden=200 model.dec_hidden=400
+code/scripts/train.py --config code/configs/R1_lstm.yaml --seed 43 --out-root outputs/tune2 --name R1-c2 --set train.max_epochs=60 train.label_smoothing=0.1 model.num_layers=2 model.enc_hidden=200 model.dec_hidden=400
+code/scripts/train.py --config code/configs/R1_lstm.yaml --seed 42 --out-root outputs/tune2 --name R1-c3 --set train.max_epochs=60 train.label_smoothing=0.1 train.batch_size=64
+code/scripts/train.py --config code/configs/R1_lstm.yaml --seed 43 --out-root outputs/tune2 --name R1-c3 --set train.max_epochs=60 train.label_smoothing=0.1 train.batch_size=64
+code/scripts/train.py --config code/configs/R1_lstm.yaml --seed 42 --out-root outputs/tune2 --name R1-c4 --set train.max_epochs=60 train.label_smoothing=0.1 model.num_layers=2 model.enc_hidden=200 model.dec_hidden=400 train.batch_size=64
+code/scripts/train.py --config code/configs/R1_lstm.yaml --seed 43 --out-root outputs/tune2 --name R1-c4 --set train.max_epochs=60 train.label_smoothing=0.1 model.num_layers=2 model.enc_hidden=200 model.dec_hidden=400 train.batch_size=64
+code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 42 --out-root outputs/tune2 --name R2-c1 --set train.max_epochs=60 train.label_smoothing=0.2
+code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 43 --out-root outputs/tune2 --name R2-c1 --set train.max_epochs=60 train.label_smoothing=0.2
+code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 42 --out-root outputs/tune2 --name R2-c2 --set train.max_epochs=60 train.label_smoothing=0.2 train.lr=2e-3
+code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 43 --out-root outputs/tune2 --name R2-c2 --set train.max_epochs=60 train.label_smoothing=0.2 train.lr=2e-3
+code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 42 --out-root outputs/tune2 --name R2-c3 --set train.max_epochs=60 train.label_smoothing=0.2 model.num_layers=2 model.enc_hidden=200 model.dec_hidden=400
+code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 43 --out-root outputs/tune2 --name R2-c3 --set train.max_epochs=60 train.label_smoothing=0.2 model.num_layers=2 model.enc_hidden=200 model.dec_hidden=400
+code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 42 --out-root outputs/tune2 --name R2-c4 --set train.max_epochs=60 train.label_smoothing=0.2 train.lr=2e-3 model.num_layers=2 model.enc_hidden=200 model.dec_hidden=400
+code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 43 --out-root outputs/tune2 --name R2-c4 --set train.max_epochs=60 train.label_smoothing=0.2 train.lr=2e-3 model.num_layers=2 model.enc_hidden=200 model.dec_hidden=400
+code/scripts/train.py --config code/configs/T0.yaml --seed 42 --out-root outputs/tune2 --name T0-c1 --set train.max_epochs=60 model.dropout=0.2 train.label_smoothing=0.1
+code/scripts/train.py --config code/configs/T0.yaml --seed 43 --out-root outputs/tune2 --name T0-c1 --set train.max_epochs=60 model.dropout=0.2 train.label_smoothing=0.1
+code/scripts/train.py --config code/configs/T0.yaml --seed 42 --out-root outputs/tune2 --name T0-c2 --set train.max_epochs=60 model.dropout=0.2 train.label_smoothing=0.2
+code/scripts/train.py --config code/configs/T0.yaml --seed 43 --out-root outputs/tune2 --name T0-c2 --set train.max_epochs=60 model.dropout=0.2 train.label_smoothing=0.2
+code/scripts/train.py --config code/configs/T0.yaml --seed 42 --out-root outputs/tune2 --name T0-c3 --set train.max_epochs=60 model.dropout=0.3 train.label_smoothing=0.2
+code/scripts/train.py --config code/configs/T0.yaml --seed 43 --out-root outputs/tune2 --name T0-c3 --set train.max_epochs=60 model.dropout=0.3 train.label_smoothing=0.2
+code/scripts/train.py --config code/configs/T0.yaml --seed 42 --out-root outputs/tune2 --name T0-c4 --set train.max_epochs=60 model.dropout=0.2 train.label_smoothing=0.2 train.lr=1e-3
+code/scripts/train.py --config code/configs/T0.yaml --seed 43 --out-root outputs/tune2 --name T0-c4 --set train.max_epochs=60 model.dropout=0.2 train.label_smoothing=0.2 train.lr=1e-3

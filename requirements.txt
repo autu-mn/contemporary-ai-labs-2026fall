@@ -1,0 +1,16 @@
+# Python 3.10；torch 需从 CUDA 12.1 源安装：
+# pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1
+transformers==4.46.3
+tokenizers==0.20.3
+bert-score==0.3.13
+sacrebleu==2.6.0
+nltk==3.10.4
+rouge-score==0.1.2
+sentencepiece==0.2.3
+numpy==2.2.6
+pandas==2.3.3
+matplotlib==3.10.9
+PyYAML==6.0.4
+tabulate==0.10.0
+pytest==9.2.0

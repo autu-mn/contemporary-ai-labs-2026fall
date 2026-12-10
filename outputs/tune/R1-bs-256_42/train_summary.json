@@ -1,0 +1,18 @@
+{
+  "name": "R1-bs-256",
+  "seed": 42,
+  "params": {
+    "total": 7668416,
+    "embedding": 2048000,
+    "non_embedding": 5620416
+  },
+  "best_epoch": 40,
+  "best_val_bleu4": 37.42273033052809,
+  "epochs_run": 40,
+  "diverged": false,
+  "train_time_total": 459.1825397014618,
+  "train_time_to_best": 459.1825397014618,
+  "epoch_time_mean": 11.479563492536546,
+  "tokens_per_sec_mean": 38712.23715166909,
+  "peak_mem_mb": 3550.35595703125
+}

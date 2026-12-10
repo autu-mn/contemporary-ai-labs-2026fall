@@ -1,0 +1,18 @@
+{
+  "name": "T0-dropout-0.2",
+  "seed": 42,
+  "params": {
+    "total": 7586624,
+    "embedding": 2048000,
+    "non_embedding": 5538624
+  },
+  "best_epoch": 26,
+  "best_val_bleu4": 40.25043593579877,
+  "epochs_run": 31,
+  "diverged": false,
+  "train_time_total": 363.0519862174988,
+  "train_time_to_best": 304.26172065734863,
+  "epoch_time_mean": 11.711354394112863,
+  "tokens_per_sec_mean": 37861.102045088555,
+  "peak_mem_mb": 1800.5322265625
+}

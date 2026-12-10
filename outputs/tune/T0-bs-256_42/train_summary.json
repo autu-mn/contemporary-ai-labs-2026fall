@@ -1,0 +1,18 @@
+{
+  "name": "T0-bs-256",
+  "seed": 42,
+  "params": {
+    "total": 7586624,
+    "embedding": 2048000,
+    "non_embedding": 5538624
+  },
+  "best_epoch": 15,
+  "best_val_bleu4": 38.27342904894343,
+  "epochs_run": 20,
+  "diverged": false,
+  "train_time_total": 118.6336464881897,
+  "train_time_to_best": 88.71386814117432,
+  "epoch_time_mean": 5.9316823244094845,
+  "tokens_per_sec_mean": 74762.65541084074,
+  "peak_mem_mb": 3486.310546875
+}

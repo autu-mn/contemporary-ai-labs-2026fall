@@ -1,0 +1,37 @@
+{
+  "config": {
+    "name": "R1-dropout-0.2",
+    "data": {
+      "artifact": "spm8000",
+      "src": "de",
+      "tgt": "en"
+    },
+    "model": {
+      "type": "rnn",
+      "cell": "lstm",
+      "attention": "bahdanau",
+      "emb_dim": 256,
+      "enc_hidden": 272,
+      "dec_hidden": 544,
+      "num_layers": 1,
+      "dropout": 0.2,
+      "teacher_forcing": 1.0
+    },
+    "train": {
+      "batch_size": 128,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "scheduler": "plateau",
+      "clip": 1.0,
+      "label_smoothing": 0.0,
+      "max_epochs": 40,
+      "patience": 5
+    }
+  },
+  "seed": 42,
+  "params": {
+    "total": 7668416,
+    "embedding": 2048000,
+    "non_embedding": 5620416
+  }
+}

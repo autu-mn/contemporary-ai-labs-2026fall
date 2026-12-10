@@ -1,0 +1,13 @@
+code/scripts/train.py --config code/configs/F_T1.yaml --seed 42 --out-root outputs/abl --name pe_learned --set model.pos_type=learned
+code/scripts/train.py --config code/configs/F_T1.yaml --seed 43 --out-root outputs/abl --name pe_learned --set model.pos_type=learned
+code/scripts/train.py --config code/configs/F_T1.yaml --seed 44 --out-root outputs/abl --name pe_learned --set model.pos_type=learned
+code/scripts/train.py --config code/configs/F_T1.yaml --seed 42 --out-root outputs/abl --name pe_rope --set model.pos_type=rope
+code/scripts/train.py --config code/configs/F_T1.yaml --seed 43 --out-root outputs/abl --name pe_rope --set model.pos_type=rope
+code/scripts/train.py --config code/configs/F_T1.yaml --seed 44 --out-root outputs/abl --name pe_rope --set model.pos_type=rope
+code/scripts/train.py --config code/configs/F_T0.yaml --seed 42 --out-root outputs/abl --name size_T0_small --set model.d_model=128 model.nhead=4 model.dim_feedforward=512
+code/scripts/train.py --config code/configs/F_T0.yaml --seed 42 --out-root outputs/abl --name size_T0_large --set model.d_model=384 model.nhead=8 model.dim_feedforward=1536
+code/scripts/train.py --config code/configs/F_R2.yaml --seed 42 --out-root outputs/abl --name size_R2_small --set model.emb_dim=128 model.enc_hidden=104 model.dec_hidden=208
+code/scripts/train.py --config code/configs/F_R2.yaml --seed 42 --out-root outputs/abl --name size_R2_large --set model.emb_dim=384 model.enc_hidden=304 model.dec_hidden=608
+code/scripts/train.py --config code/configs/T0.yaml --seed 42 --out-root outputs/abl --name vocab_T0_4000 --set data.artifact=spm4000
+code/scripts/train.py --config code/configs/T0.yaml --seed 42 --out-root outputs/abl --name vocab_T0_16000 --set data.artifact=spm16000
+code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 42 --out-root outputs/abl --name vocab_R2_16000 --set data.artifact=spm16000

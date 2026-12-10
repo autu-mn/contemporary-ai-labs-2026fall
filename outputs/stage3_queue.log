@@ -1,0 +1,16 @@
+[start 0] gpu0 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_warm_
+[start 1] gpu1 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_warm_
+[start 2] gpu2 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_nowar
+[start 3] gpu3 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_nowar
+[start 4] gpu4 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_warm_
+[start 5] gpu5 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_warm_
+[start 6] gpu7 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_nowar
+[done 3] rc=0 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_nowar
+[start 7] gpu3 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_nowar
+[done 1] rc=0 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_warm_
+[done 0] rc=0 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_warm_
+[done 4] rc=0 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_warm_
+[done 5] rc=0 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_warm_
+[done 6] rc=0 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_nowar
+[done 7] rc=0 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_nowar
+[done 2] rc=0 code/scripts/train.py --config code/configs/T1.yaml --seed 42 --out-root outputs/abl --name ln_nowar

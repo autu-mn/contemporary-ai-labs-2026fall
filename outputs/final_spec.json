@@ -1,0 +1,1 @@
+{"R0": {"baseline": "R0_lstm", "final": "F_R0"}, "R1": {"baseline": "R1_lstm", "final": "F_R1"}, "R2": {"baseline": "R2_lstm", "final": "F_R2"}, "T0": {"baseline": "T0", "final": "F_T0"}, "T1": {"baseline": "T1", "final": "F_T1"}}

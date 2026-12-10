@@ -1,0 +1,18 @@
+{
+  "name": "vocab_R2_4000",
+  "seed": 42,
+  "params": {
+    "total": 6614272,
+    "embedding": 1024000,
+    "non_embedding": 5590272
+  },
+  "best_epoch": 32,
+  "best_val_bleu4": 39.846186660743385,
+  "epochs_run": 37,
+  "diverged": false,
+  "train_time_total": 775.5279319286346,
+  "train_time_to_best": 675.2321088314056,
+  "epoch_time_mean": 20.960214376449585,
+  "tokens_per_sec_mean": 22935.3634502072,
+  "peak_mem_mb": 899.13671875
+}

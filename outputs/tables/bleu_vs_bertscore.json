@@ -1,0 +1,58 @@
+[
+  {
+    "id": 908,
+    "ref": "People walk through an arch in an old-looking city.",
+    "hyp": "People are walking through an archway in an old looking city.",
+    "sentBLEU": 6.5,
+    "BERTScore": 0.9315
+  },
+  {
+    "id": 36,
+    "ref": "A pretty woman plays a harpsichord.",
+    "hyp": "A beautiful woman is playing a harp.",
+    "sentBLEU": 3.9,
+    "BERTScore": 0.9018
+  },
+  {
+    "id": 165,
+    "ref": "A man dressed in black leather and a cowboy hat is walking around a Renaissance Festival.",
+    "hyp": "A man in a black leather jacket and cowboy hat strolls a renaissance festival.",
+    "sentBLEU": 4.9,
+    "BERTScore": 0.903
+  },
+  {
+    "id": 40,
+    "ref": "A girl wearing a life vest floats in water.",
+    "hyp": "A girl in a life jacket floating in the water.",
+    "sentBLEU": 7.2,
+    "BERTScore": 0.9182
+  },
+  {
+    "id": 242,
+    "ref": "Two woman wearing similar shirts walk to the left.",
+    "hyp": "Two women in similar t-shirts walk to their left.",
+    "sentBLEU": 7.0,
+    "BERTScore": 0.9118
+  },
+  {
+    "id": 851,
+    "ref": "Two men on opposing teams are playing soccer in a field.",
+    "hyp": "Two men from opposing teams playing soccer on a soccer field.",
+    "sentBLEU": 7.6,
+    "BERTScore": 0.9164
+  },
+  {
+    "id": 472,
+    "ref": "A man fixing a little girl's bicycle.",
+    "hyp": "A man is fixing the bicycle of a little girl.",
+    "sentBLEU": 6.5,
+    "BERTScore": 0.9024
+  },
+  {
+    "id": 757,
+    "ref": "A man with a hat is playing the drum in the street.",
+    "hyp": "A man in a hat plays the drums on the street.",
+    "sentBLEU": 12.1,
+    "BERTScore": 0.9558
+  }
+]

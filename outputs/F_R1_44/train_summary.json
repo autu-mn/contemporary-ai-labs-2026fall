@@ -1,0 +1,18 @@
+{
+  "name": "F_R1",
+  "seed": 44,
+  "params": {
+    "total": 7640192,
+    "embedding": 2048000,
+    "non_embedding": 5592192
+  },
+  "best_epoch": 33,
+  "best_val_bleu4": 39.13394466668748,
+  "epochs_run": 38,
+  "diverged": false,
+  "train_time_total": 860.3279278278351,
+  "train_time_to_best": 747.8101902008057,
+  "epoch_time_mean": 22.640208627048292,
+  "tokens_per_sec_mean": 19600.449056492696,
+  "peak_mem_mb": 1713.21240234375
+}

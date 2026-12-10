@@ -1,0 +1,8 @@
+[start 0] gpu0 code/scripts/train.py --config code/configs/T0.yaml --seed 42 --out-root outputs/abl --name vocab_T0
+[start 1] gpu2 code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 42 --out-root outputs/abl --name voc
+[start 2] gpu4 code/scripts/train.py --config code/configs/T0.yaml --seed 42 --out-root outputs/abl --name vocab_T0
+[start 3] gpu7 code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 42 --out-root outputs/abl --name voc
+[done 0] rc=1 code/scripts/train.py --config code/configs/T0.yaml --seed 42 --out-root outputs/abl --name vocab_T0
+[done 2] rc=1 code/scripts/train.py --config code/configs/T0.yaml --seed 42 --out-root outputs/abl --name vocab_T0
+[done 3] rc=1 code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 42 --out-root outputs/abl --name voc
+[done 1] rc=0 code/scripts/train.py --config code/configs/R2_lstm.yaml --seed 42 --out-root outputs/abl --name voc

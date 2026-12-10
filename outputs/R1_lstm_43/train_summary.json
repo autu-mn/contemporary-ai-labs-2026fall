@@ -1,0 +1,18 @@
+{
+  "name": "R1_lstm",
+  "seed": 43,
+  "params": {
+    "total": 7668416,
+    "embedding": 2048000,
+    "non_embedding": 5620416
+  },
+  "best_epoch": 19,
+  "best_val_bleu4": 36.64681664740688,
+  "epochs_run": 24,
+  "diverged": false,
+  "train_time_total": 490.5719327926636,
+  "train_time_to_best": 390.549551486969,
+  "epoch_time_mean": 20.440497199694317,
+  "tokens_per_sec_mean": 21687.390373185073,
+  "peak_mem_mb": 1852.30517578125
+}

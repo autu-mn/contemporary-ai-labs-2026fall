@@ -1,0 +1,18 @@
+{
+  "name": "R2-lr-3e-4",
+  "seed": 42,
+  "params": {
+    "total": 7642272,
+    "embedding": 2048000,
+    "non_embedding": 5594272
+  },
+  "best_epoch": 34,
+  "best_val_bleu4": 38.04480540799693,
+  "epochs_run": 39,
+  "diverged": false,
+  "train_time_total": 734.9360673427582,
+  "train_time_to_best": 639.4850554466248,
+  "epoch_time_mean": 18.84451454725021,
+  "tokens_per_sec_mean": 23542.55142799864,
+  "peak_mem_mb": 1240.69970703125
+}
