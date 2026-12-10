@@ -9,6 +9,7 @@
 | 实验一 | [`lab1-text-classification`](https://github.com/autu-mn/contemporary-ai-labs-2026fall/tree/lab1-text-classification) | 文本分类 |
 | 实验二 | [`lab2-search-algorithms`](https://github.com/autu-mn/contemporary-ai-labs-2026fall/tree/lab2-search-algorithms) | 搜索算法 |
 | 实验三 | [`lab3-image-classification`](https://github.com/autu-mn/contemporary-ai-labs-2026fall/tree/lab3-image-classification) | 图像分类 |
+| 实验四 | [`lab4-Seq2Seq`](https://github.com/autu-mn/contemporary-ai-labs-2026fall/tree/lab4-Seq2Seq) | Seq2Seq（RNN vs Transformer，Multi30k 德译英） |
 
 后续实验按同样方式从 `main` 开分支，并补进上表。
 
