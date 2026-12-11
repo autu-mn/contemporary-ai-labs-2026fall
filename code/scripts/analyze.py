@@ -232,10 +232,23 @@ def pick_example(records, lo=10, hi=16):
     return 0
 
 
+def piece_label(s, limit=10):
+    """长子词从中部断开，避免一个词把热力图的横轴撑开。"""
+    s = s.replace("▁", "") or "_"
+    if len(s) <= limit:
+        return s
+    cut = 6 if len(s) >= 12 else len(s) // 2
+    return s[:cut] + "-\n" + s[cut:]
+
+
 def heat(ax, a, xs, ys, title):
     ax.imshow(a, aspect="auto", cmap="Blues", vmin=0, vmax=1)
-    ax.set_xticks(range(len(xs))); ax.set_xticklabels([x.replace("▁", "") or "_" for x in xs], rotation=70, fontsize=6)
-    ax.set_yticks(range(len(ys))); ax.set_yticklabels([y.replace("▁", "") or "_" for y in ys], fontsize=6)
+    ax.set_xticks(range(len(xs)))
+    ax.set_xticklabels([piece_label(x) for x in xs], rotation=90, ha="center", va="top", fontsize=5)
+    for lab in ax.get_xticklabels():
+        lab.set_linespacing(0.8)
+    ax.set_yticks(range(len(ys)))
+    ax.set_yticklabels([piece_label(y) for y in ys], fontsize=6)
     ax.set_title(title, fontsize=8)
 
 

@@ -17,6 +17,10 @@ outputs/**/logs/
 dist/
 report_draft.html
 
+# 课程作业原题（不进仓库）
+当代人工智能作业四.md
+当代人工智能作业四.pdf
+
 # LaTeX 编译中间产物
 report_tex/
 *.aux
