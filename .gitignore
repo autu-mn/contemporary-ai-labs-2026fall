@@ -16,3 +16,9 @@ artifacts/
 outputs/**/logs/
 dist/
 report_draft.html
+
+# LaTeX 编译中间产物
+report_tex/
+*.aux
+*.log
+*.out

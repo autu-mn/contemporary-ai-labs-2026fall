@@ -1,0 +1,468 @@
+
+\documentclass[UTF8,a4paper,12pt,fontset=fandol]{ctexart}
+
+% ==========================================
+% 1. 基础宏包
+% ==========================================
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+
+% ==========================================
+% 2. 页面设置
+% ==========================================
+\geometry{
+    a4paper,
+    left=1.2cm,
+    right=1cm,
+    top=2.5cm,
+    bottom=2.4cm
+}
+
+% 正文中文：Fandol 宋体（跨平台）
+% 正文英文：Times 风格字体
+\setmainfont{TeX Gyre Termes}
+
+% 正文字号：小四（12pt）
+\AtBeginDocument{\zihao{-4}}
+
+% 1.5 倍行距
+\setstretch{1.2}
+
+% 段落设置
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+
+% ==========================================
+% 3. 标题格式
+% ==========================================
+\ctexset{
+    section = {
+        format = \heiti\zihao{4},
+        beforeskip = 1.5ex,
+        afterskip = 1ex
+    },
+    subsection = {
+        format = \heiti\zihao{-4},
+        beforeskip = 1ex,
+        afterskip = 0.5ex
+    },
+    subsubsection = {
+        format = \heiti\zihao{-4},
+        beforeskip = 0.8ex,
+        afterskip = 0.4ex
+    }
+}
+
+% ==========================================
+% 4. 图表设置
+% ==========================================
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    labelsep=quad
+}
+
+% ==========================================
+% 5. 代码设置
+% ==========================================
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    frame=single,
+    breaklines=true,
+    tabsize=4,
+    showstringspaces=false,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{teal},
+    xleftmargin=1em
+}
+
+% ==========================================
+% 6. 页眉页脚
+% ==========================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{实验报告}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ==========================================
+% 7. 超链接
+% ==========================================
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=black,
+    urlcolor=blue
+}
+
+% ==========================================
+% 正文开始
+% ==========================================
+\begin{document}
+
+% ==========================================
+% 报告标题与基本信息
+% ==========================================
+\begin{center}
+    {\heiti\zihao{2} Seq2Seq 模型的设计与实现}
+
+    \vspace{0.5cm}
+
+    \begin{tabular}{rlrl}
+        课程名称： & 当代人工智能 &
+        实验名称： & 实验四：Seq2Seq \\
+        学生姓名： & （填写姓名） &
+        学生学号： & （填写学号） \\
+    \end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+
+% ==========================================
+\section{实验目的}
+% ==========================================
+
+本实验在 Multi30k 上完成机器翻译任务：在相同参数预算（约 7.6M）下实现 RNN 与 Transformer 两类 Seq2Seq 模型，比较两者的训练时间、收敛情况和生成质量，并结合实验现象分析各自的优劣。作业没有规定翻译方向。由于 BERTScore 指定的 \texttt{microsoft/deberta-large-mnli} 是英文模型，本实验选择\textbf{德语$\to$英语}。
+
+% ==========================================
+\section{实验环境与设置}
+% ==========================================
+
+实验在 RTX 4090 上进行，软件环境为 Python 3.10、PyTorch 2.5.1、transformers 4.46.3 和 bert-score 0.3.13，计时实验每张卡只运行一个任务。所有模型的参数都控制在约 7.6M。源端嵌入、目标端嵌入和输出层共用同一个矩阵，这样参数主要用在网络结构本身。最终五个模型的配置见表~\ref{tab:models}，总参数相差不超过 1.4\%。其中 R0 和 T0 对应基础要求，R1、R2、T1 属于加分项（第~\ref{sec:bonus}~节）。
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{实验中的模型与参数量（均为调参后的最终配置）}
+    \label{tab:models}
+    \begin{tabular}{llcc}
+        \toprule
+        编号 & 结构 & 总参数 & 非嵌入参数 \\
+        \midrule
+        R0 & LSTM，双向编码 288$\times$2，解码 576，1 层，无注意力 & 7.59M & 5.54M \\
+        R1 & LSTM，双向编码 200$\times$2，解码 400，2 层，Bahdanau 注意力 & 7.64M & 5.59M \\
+        R2 & 同 R1，换成 Luong（general）注意力 & 7.48M & 5.43M \\
+        T0 & \texttt{nn.Transformer}：$d$=256，8 头，FFN 1024，3+3 层 & 7.59M & 5.54M \\
+        T1 & 自实现 Transformer，结构与 T0 完全相同 & 7.59M & 5.54M \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+所有指标都在去掉子词切分后的文本上用同一份代码计算：BLEU-1/2/4 为 NLTK 语料级 BLEU（13a 分词，结果与 sacreBLEU 一致），ROUGE-L 取逐句 F1 的平均，BERTScore 为默认参数下的 Average F1（用作业示例复现得到 0.879202663898468，与示例一致）。模型以验证集 BLEU-4 早停，超参数和解码设置只看验证集；每个设置跑 3 个种子，报告均值 $\pm$ 标准差；测试集只对最终模型评估一次。
+
+% ==========================================
+\section{数据预处理}
+% ==========================================
+
+训练集有 29000 个句对，德语平均 11.1 个词，英语平均 11.9 个词；验证集 1014 句，测试集 1000 句，原有划分保持不变。预处理时，先对文本做 NFC 规范化并去掉首尾空白，保留大小写。
+
+德语复合词很多，若按整词建表，验证集中有 4.6\% 的德语词在训练集里没有出现过。因此我只用训练集训练了一个德英共享的 SentencePiece BPE 子词表\cite{sennrich2016bpe}。切分后，验证集中不再有未登录符号。训练时按句子长度分桶组成 batch，以减少 padding。
+
+表~\ref{tab:vocab} 比较了三种词表大小。从 8k 增大到 16k，总参数增加 27\%，T0 和 R2 的验证 BLEU-4 却分别下降 0.8 和 3 分，因为 16k 词表中有 63.6\% 的子词在训练集里出现不到 10 次，多出的嵌入几乎得不到训练。为了公平对比，统一采用 8k。
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{词表大小对比（验证集 BLEU-4，seed 42，基线超参）}
+    \label{tab:vocab}
+    \begin{tabular}{cccccc}
+        \toprule
+        词表 & 德语每词子词数 & 嵌入占预算 & 出现不足 10 次的子词（频次中位数） & T0 & R2 \\
+        \midrule
+        4k & 1.49 & 13.5\% & 6.8\%（65） & 38.11 & \textbf{39.85} \\
+        8k & 1.34 & 27.0\% & 15.6\%（21） & \textbf{39.67} & 39.01 \\
+        16k & 1.25 & 54.0\% & 63.6\%（6） & 38.86 & 36.04 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% ==========================================
+\section{RNN Seq2Seq 模型}
+% ==========================================
+
+R0 是经典的 RNN 编码器-解码器\cite{cho2014,sutskever2014}。编码器是双向 LSTM，输出隐状态 $h_j=[\overrightarrow{h}_j;\overleftarrow{h}_j]$。两个方向的最后一个状态拼接成整句表示 $c$，经变换后作为解码器的初始状态 $s_0=\tanh(W_b c)$。解码器每一步都把 $c$ 和上一个词的嵌入一起输入 LSTM，输出分布为
+\begin{equation}
+    p(y_t\mid y_{<t},x)=\mathrm{softmax}\big(E\,\tanh(W_o[s_t;c;Ey_{t-1}])+b\big),
+\end{equation}
+其中 $E$ 是共享的嵌入矩阵。可以看到，无论源句多长，解码器能用到的源句信息只有 $c$ 这一个 576 维向量。
+
+训练设置：AdamW，学习率 $10^{-3}$；验证 BLEU 停止上升时学习率减半；梯度裁剪阈值 1.0；teacher forcing。网络宽度通过二分搜索确定，使参数量正好落在预算内。
+
+图~\ref{fig:rnn} 是 RNN 的训练过程。基线 R0 每个 epoch 训练约 16 秒，验证损失下降缓慢，最终验证 BLEU-4 为 $28.0\pm0.2$。调参后的 R0 要训练约 50 个 epoch（822 秒）才达到最好，为 30.6。图中同时画出了带注意力的 R1 和 R2，它们在第 10 个 epoch 就超过了 R0 的最终成绩，这说明定长向量 $c$ 是 R0 的主要瓶颈（\ref{sec:attn}~节）。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{outputs/figures/fig2_rnn_curves.png}
+    \caption{RNN 训练过程（1 层基线，3 个种子）：(a) 训练损失（虚线）与验证损失（实线）；(b) 验证 BLEU-4；(c) LSTM 与 GRU 对比}
+    \label{fig:rnn}
+\end{figure}
+
+% ==========================================
+\section{Transformer Seq2Seq 模型}
+% ==========================================
+
+T0 直接使用 \texttt{nn.Transformer}\cite{vaswani2017attention}。输入嵌入乘以 $\sqrt{d}$ 后加上正弦位置编码。每层由多头注意力和前馈网络构成，每个子层后接残差连接和 LayerNorm，注意力的计算方式为
+\begin{equation}
+    \mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(QK^\top/\sqrt{d_k}+M\right)V .
+\end{equation}
+其中 $M$ 是 mask：在编码器中屏蔽 padding，在解码器自注意力中同时屏蔽 padding 和未来位置。
+
+训练设置：AdamW，$\beta$=(0.9, 0.98)；学习率先在 1000 步内 warmup，之后按步数平方根的倒数衰减。
+
+如图~\ref{fig:tf} 中红线所示，T0 收敛很快，第 18 个 epoch 左右就达到最好（验证 BLEU-4 $39.0\pm0.5$），比 RNN 基线高 11 分，每个 epoch 只需 11.7 秒。但从第 12 个 epoch 起验证损失开始回升，说明已经过拟合。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{outputs/figures/fig5_transformer.png}
+    \caption{(a)(b) T0 与自实现 T1 的验证损失和验证 BLEU-4（基线超参，3 个种子）；(c) LayerNorm 位置与 warmup 的消融（T1，学习率 $2\times10^{-3}$）}
+    \label{fig:tf}
+\end{figure}
+
+% ==========================================
+\section{同参数量下 RNN 与 Transformer 的训练对比}
+% ==========================================
+
+表~\ref{tab:speed} 和图~\ref{fig:compare} 比较了调参后的最终模型。它们使用相同的数据、batch 大小和早停规则，计时只统计训练过程。
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{训练与推理效率（3 个种子均值）}
+    \label{tab:speed}
+    \begin{tabular}{lcccccc}
+        \toprule
+        模型 & 每 epoch 秒数 & 训练 tokens/s & 显存峰值 & 验证损失首次 $\le$ 2.0 & 到最佳模型 & 贪心解码 句/s \\
+        \midrule
+        R0 & 16.1 & 27.6k & 1217MB & 未达到 & 822s & 1304 \\
+        R1 & 23.0 & 19.3k & 1716MB & 20.3 epoch / 467s & 883s & 1351 \\
+        R2 & 20.6 & 21.6k & 1223MB & 11.7 epoch / 242s & 644s & \textbf{1638} \\
+        T0 & \textbf{11.4} & \textbf{39.4k} & 1802MB & \textbf{8.0 epoch / 89s} & \textbf{321s} & 835 \\
+        T1 & 12.2 & 36.5k & 1910MB & 8.0 epoch / 98s & 338s & 983 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{outputs/figures/fig6_train_compare.png}
+    \caption{验证损失随 epoch (a) 和随训练时间 (b) 的变化；(c) 验证损失减去训练损失，大于 0 说明开始过拟合}
+    \label{fig:compare}
+\end{figure}
+
+训练阶段，T0 的吞吐是 R2 的 1.8 倍，只用 89 秒就把验证损失降到 2.0，R2 用了 242 秒，R0 始终没有降到这个水平。这是因为 teacher forcing 下 Transformer 可以并行算完所有目标位置，RNN 只能逐个时间步计算；不过模型和 batch 都很小，GPU 没有被占满，所以加速远低于理论值。推理阶段正好相反，R2 的贪心解码速度是 T0 的 2 倍：两者都只能逐词生成，RNN 每步只更新一个隐状态，而我实现的 Transformer 解码没有 KV 缓存，每一步都要重算整个前缀。
+
+T0 收敛快，过拟合也来得早：图~\ref{fig:compare}(c) 中，T0 的验证损失在第 13 个 epoch 左右就超过了训练损失，R2 在第 30 个，R0 在第 46 个左右。自注意力让任意两个位置直接相连，拟合能力最强，在小数据上也最先记住训练集，因此正则化对它更重要：调高 dropout 并加入 label smoothing 后，T0 的验证 BLEU-4 提高了 2.3 分（第~\ref{sec:tune}~节）。
+
+% ==========================================
+\section{测试集统一评估}
+\label{sec:test}
+% ==========================================
+
+表~\ref{tab:main} 给出每个模型在测试集上的两组结果：一组是统一的贪心解码，另一组是在验证集上为该模型选定的解码设置（\ref{sec:decode}~节）。
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{测试集结果（3 个种子均值；BLEU-4 和 BERTScore 附标准差，其他列标准差均 $\le$ 0.7）}
+    \label{tab:main}
+    \begin{tabular}{llccccccc}
+        \toprule
+        模型 & 解码 & BLEU-1 & BLEU-2 & BLEU-4 & ROUGE-L & BERTScore & 重复 2-gram & 低频词召回 \\
+        \midrule
+        R0 & 贪心 & 63.78 & 48.79 & 30.26$\pm$0.49 & 60.27 & .8000$\pm$.0022 & & \\
+        R0 & b3, $\alpha$1, avg & 63.94 & 49.35 & 30.73$\pm$0.15 & 61.18 & .8108$\pm$.0031 & 17.2\% & 0.0\% \\
+        R1 & 贪心 & 69.99 & 56.91 & 38.75$\pm$0.60 & 67.18 & .8485$\pm$.0046 & & \\
+        R1 & b10, $\alpha$0.6, avg & 70.10 & 57.59 & 39.80$\pm$0.70 & 68.41 & .8609$\pm$.0050 & 7.2\% & 3.8\% \\
+        R2 & 贪心 & \textbf{71.87} & 59.47 & 41.61$\pm$0.59 & 69.35 & .8656$\pm$.0021 & & \\
+        \textbf{R2} & b10, $\alpha$1, avg & 71.56 & \textbf{59.50} & \textbf{41.97$\pm$0.31} & \textbf{70.21} & \textbf{.8756$\pm$.0023} & 6.4\% & 7.2\% \\
+        T0 & 贪心 & 71.07 & 58.61 & 40.94$\pm$0.55 & 68.95 & .8640$\pm$.0012 & & \\
+        T0 & b10, $\alpha$1, avg & 70.44 & 58.27 & 40.50$\pm$0.17 & 69.62 & .8734$\pm$.0014 & 6.4\% & 7.6\% \\
+        T1 & 贪心 & 71.20 & 58.73 & 41.09$\pm$0.75 & 69.09 & .8634$\pm$.0027 & 8.8\% & 7.1\% \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{2pt}
+    {\footnotesize b：beam 宽度；$\alpha$：长度惩罚系数；avg：最后 5 个 epoch 的权重平均；低频词召回：参考译文中训练集出现 $\le$ 5 次的 444 个词，在译文中出现的比例。}
+\end{table}
+
+先看基础要求的两个模型。T0 的测试 BLEU-4 为 40.94，比 R0 的 30.73 高约 10 分，其他指标也都大幅领先。但 RNN 加上注意力之后，结果发生了变化：R2 的 BLEU-4 达到 41.97，比 T0 高 1 到 1.5 分，超过了种子间的波动；它的 ROUGE-L 和 BERTScore 也是所有模型中最高的。T1 与 T0 的结果基本一致。
+
+不同指标的区分度相差很大：从 R0 到 R2，BLEU-4 提高了 36.6\%，BERTScore 只提高了 8.0\%。逐句 BLEU 与 BERTScore 的相关系数只有 0.67，分歧主要来自同义改写，例如参考译文 “A pretty woman plays a harpsichord.” 被译成 “A beautiful woman is playing a harp.”，逐句 BLEU 只有 3.9，BERTScore 却有 0.902。BLEU 看字面重合，BERTScore 看语义接近，两者应结合使用。
+
+% ==========================================
+\section{超参数调优}
+\label{sec:tune}
+% ==========================================
+
+调参只看验证集，分两轮进行。第一轮在基线附近每次只改一个因素（学习率、dropout、label smoothing、batch 大小、层数、warmup、网络形状），共 56 组；第二轮把有效的方向组合成 16 组配置，每组跑 2 个种子。改变层数时同步调整宽度，保证参数量不超出预算，结果见表~\ref{tab:tune}。
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{调参结果（极差：单因素扫描范围内，验证 BLEU-4 最高值与最低值之差）}
+    \label{tab:tune}
+    \begin{tabular}{lcccl}
+        \toprule
+        模型 & 学习率极差 & dropout 极差 & label smoothing 提升 & 最终配置：验证 BLEU-4（调参前$\to$后） \\
+        \midrule
+        R0 & 2.76 & 5.92 & +1.30 & ls=0.1，dropout=0.4：28.11$\to$30.58 \\
+        R1 & 3.24 & 5.23 & +1.21 & ls=0.1，2 层：37.95$\to$39.45 \\
+        R2 & 1.74 & 4.06 & +1.80 & ls=0.2，lr=$2\times10^{-3}$，2 层：39.01$\to$42.32 \\
+        T0 & 1.57 & 2.84 & +0.81 & ls=0.2，dropout=0.2，lr=$10^{-3}$：39.67$\to$41.98 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+两类模型最敏感的超参数不同。RNN 对 dropout 最敏感：R1 的 dropout 从 0.3 降到 0.1 后，验证 BLEU-4 掉了 5.2 分，最佳 epoch 从第 30 个左右提前到第 9 个，过拟合非常明显。在有 warmup 的情况下，T0 的学习率从 $7\times10^{-4}$ 调到 $2\times10^{-3}$，结果波动不到 0.5 分，比 RNN 还稳定；但去掉 warmup 后，训练会直接崩溃（\ref{sec:variants}~节）。所以更准确的说法是：Transformer 对训练初期的学习率敏感。
+
+label smoothing\cite{szegedy2016} 对所有模型都有效，但方式不同：对 R2，它让验证交叉熵从 2.058 降到 1.784，BLEU-4 提高 1.8 分；对 T0，验证交叉熵几乎不变（1.731），BLEU-4 却提高 0.8 分，可见验证损失不能代替 BLEU 来选模型。网络形状方面，带注意力的 R1、R2 改成更窄的 2 层后分别提升 0.6 和 2.0 分，没有注意力的 R0 改成 2 层反而下降 1.1 分，因为它的瓶颈在定长向量上。
+
+% ==========================================
+\section{两种模型的优劣分析}
+% ==========================================
+
+在基础对比中，Transformer 全面胜出：T0 的测试 BLEU-4 比 R0 高约 10 分，训练时间只有 R0 的四成。R0 的弱点在于定长的上下文向量：从最短的一组句子到最长的一组，R0 的 BLEU 掉了 10.8 分，T0 只掉了 6.2 分（图~\ref{fig:length}a），R0 对低频词的召回率也为 0。不过，加上注意力的 R2 质量反而超过了 T0，在最长的一组句子上也更好（36.6 对 34.6）。这与数据特点有关：Multi30k 是平均 12 个词的图片描述，多为“主语 + 修饰语 + 动作”的简单结构，德英词序基本对应，正适合 RNN 顺序、单调对齐的方式；更灵活的 Transformer 则在小数据上更容易过拟合。
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{典型样例（seed 42，最终解码；加粗为错误部分）}
+    \label{tab:examples}
+    \begin{tabular}{p{6.6cm}p{3.8cm}p{3.2cm}p{3.6cm}}
+        \toprule
+        源句 / 参考译文 & R0 & R2 & T0 \\
+        \midrule
+        Ein Mann mit einem orangefarbenen Hut, der etwas anstarrt. / A man in an orange hat starring at something. & \dots hat \textbf{is working} at something. & \dots hat looking at something. & \dots hat looking at something. \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Transformer 也有 RNN 做不到的地方。表~\ref{tab:examples} 第一句的动词 “anstarrt” 在句末，Transformer 可以把注意力直接跳到句末去对齐它（\ref{sec:vis}~节），R0 却只能凭语言模型编出一个 “is working”。长句上 R0 还会张冠李戴，例如把 “red and white striped shirts, white pants, and black hats hold flags” 译成 “white and red shirt, black pants, holding a white bag”，R2 则与参考完全一致。R0 还有 17.2\% 的译文出现重复片段，是注意力模型的 2 倍多：一步出错之后，只能沿着错误的前缀继续生成。
+
+低频词是所有模型的共同弱点，召回率都不到 8\%：“Iglu” 在训练集中只出现过 2 次，R2 拼出了不存在的 “Ivu”，T0 则译成了 “establishment”。
+
+总的来说，在 7.6M 参数、2.9 万句数据的条件下，追求翻译质量时带 Luong 注意力的 2 层 LSTM 最好；追求训练速度时选 Transformer，它快一倍，但推理更慢、过拟合更早、也更依赖 warmup。这个结论还和模型规模有关（\ref{sec:variants}~节）。
+
+% ==========================================
+\section{加分项}
+\label{sec:bonus}
+% ==========================================
+
+\subsection{RNN 加入注意力机制}
+\label{sec:attn}
+
+在 R0 的骨架上，我实现了两种注意力，用来计算上下文向量 $c_t=\sum_j a_{tj}h_j$，其中 $a_{tj}=\mathrm{softmax}_j(e_{tj})$。R1 使用 Bahdanau 加性注意力\cite{bahdanau2015}，用上一步的解码状态打分，$e_{tj}=v^\top\tanh(W_s s_{t-1}+W_h h_j)$；R2 使用 Luong 乘性注意力\cite{luong2015}，先更新解码状态，再用当前状态打分，$e_{tj}=s_t^\top W h_j$，并把上一步的上下文向量送回输入（input feeding）。
+
+加入注意力后，测试 BLEU-4 从 30.7 提高到 39.8（R1）和 42.0（R2）。更能说明问题的是这些提升随句长的变化（图~\ref{fig:length}a）：在 17 个词以上的长句上提升了 10.8 到 14.2 分，在 8 个词以下的短句上只提升了 5.9 到 8.2 分。句子越长，注意力越有用，这直接说明了定长向量是瓶颈。而且每个长度组内，不同种子之间的标准差只有 0.1 到 1.0。
+
+两种注意力相比，Luong 比 Bahdanau 高 2.2 分，每个 epoch 还快 2.4 秒，注意力也更集中（平均注意力熵 0.92 对 1.53）。Luong 用当前状态打分，此时模型已经知道这一步要生成什么，更容易对准源词；不过两者在 input feeding 上也不同，差距不能全部归功于打分方式。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{outputs/figures/fig3_length_attention.png}
+    \caption{(a) 测试集按源句长度分组的 BLEU-4（最终模型，3 个种子）；(b) R2 在测试集第 0 句上的注意力}
+    \label{fig:length}
+\end{figure}
+
+\subsection{自己搭建 Transformer}
+\label{sec:selfimpl}
+
+T1 从零实现了位置编码、多头注意力、前馈网络、残差连接和 LayerNorm，参数布局与 \texttt{nn.Transformer} 一一对应。单元测试中，把 T0 的权重拷贝到 T1 后，两者输出的最大误差在 Post-LN 和 Pre-LN 下分别为 $1.0\times10^{-6}$ 和 $9.5\times10^{-7}$；测试还确认了解码器看不到未来位置、padding 不影响输出、逐词解码与整句前向结果一致。
+
+实际训练中两者的曲线几乎重合（图~\ref{fig:tf}），测试 BLEU-4 分别为 41.09 和 40.94；差别只在效率上，T1 每个 epoch 慢 0.6 秒、显存多用 109MB，因为它显式生成了完整的注意力矩阵。实现时最容易出错的三个细节是：mask 中 True 表示“屏蔽”；缩放因子要用每个头的维度 $d_k$；嵌入乘以 $\sqrt{d}$ 时，要配合标准差为 $d^{-1/2}$ 的初始化。
+
+\subsection{优化生成质量}
+\label{sec:decode}
+
+除了 label smoothing，我还在验证集上搜索了三项解码设置：beam 宽度（1、3、5、10），GNMT 长度惩罚\cite{wu2016gnmt} $((5+|Y|)/6)^\alpha$ 中的 $\alpha$（0、0.6、1.0），以及用最优 checkpoint 还是最后 5 个 epoch 的权重平均。
+
+结果发现，单独使用 beam search 反而会变差（图~\ref{fig:beam} 虚线）：不加长度惩罚时，beam 从 1 增加到 10，R2 的验证 BLEU-4 从 42.89 降到 41.79，译文长度只剩参考的 92\%。句子得分是各词对数概率之和，越短得分越高，beam 越大越容易搜到这种又短又“高分”的译文。加上长度惩罚（$\alpha$=1）后，R2 在 beam=10 时提高到 43.57，权重平均又带来约 0.2 分的提升。
+
+但验证集上选出的设置在测试集上不一定还有收益：T0 用 beam 在验证集上比贪心高 0.25 分，在测试集上却低 0.44 分，而 BERTScore 从 0.864 升到 0.873，即字面重合变少、语义更完整。因此表~\ref{tab:main} 同时报告了两组结果。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{outputs/figures/fig8_beam.png}
+    \caption{解码设置对验证 BLEU-4 (a)、长度比 (b)、解码速度 (c) 的影响（seed 42；虚线 $\alpha$=0，实线 $\alpha$=1）}
+    \label{fig:beam}
+\end{figure}
+
+\subsection{更多模型变体}
+\label{sec:variants}
+
+\textbf{LSTM 与 GRU。}在同样的参数预算下，两者在 R0、R1、R2 上的验证 BLEU-4 分别为 28.04 对 29.02、37.66 对 36.97、38.78 对 38.65（图~\ref{fig:rnn}c），差距都在一个标准差左右。LSTM 在两个注意力模型上略好，最终选用 LSTM。
+
+\textbf{LayerNorm 位置与 warmup\cite{xiong2020}。}是否需要 warmup，取决于 LayerNorm 放在哪里（图~\ref{fig:tf}c）。LayerNorm 在残差之后（Post-LN）时，有 warmup 能达到 38.75；去掉 warmup、学习率 $2\times10^{-3}$ 时，第一个 epoch 的梯度范数峰值达到 22，训练损失停在 5.39 不再下降，训练彻底失败；学习率降到 $10^{-3}$ 虽未崩溃，最佳 epoch 也从第 16 个推迟到第 29 个，分数低 2.4 分。梯度裁剪只能限制单步更新的幅度，挡不住大学习率连续多步把参数推偏。LayerNorm 在子层之前（Pre-LN）时，梯度峰值只有 4 左右，不用 warmup 也能达到 38.46，但有 warmup 时的最终分数略低于 Post-LN，所以最终仍用 Post-LN 加 warmup。
+
+\textbf{位置编码。}正弦、可学习和 RoPE\cite{su2021roformer} 三种位置编码的验证 BLEU-4 分别为 $41.83\pm0.72$、$40.82\pm0.06$ 和 $43.43\pm0.11$（图~\ref{fig:ablation}a）。RoPE 让注意力分数只依赖相对距离，同一种局部搭配在句子不同位置可以共享规律，在小数据上泛化更好、波动也小；可学习编码要为每个绝对位置单独学习，长句后部的位置样本很少，所以最差。
+
+\textbf{参数规模。}把 R2 和 T0 缩小到约 2.4M、放大到约 15.5M 后（图~\ref{fig:ablation}b），T0 依次为 40.16、41.87、42.47，一直在提升；R2 依次为 42.23、42.89、42.99，在 2.5M 时就已接近饱和。两者差距从 2.1 分缩小到 0.5 分：RNN 的结构偏好在小模型上帮助很大，但上限很快受限于数据量。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.72\textwidth]{outputs/figures/fig10_ablation.png}
+    \caption{(a) T1 使用不同位置编码的验证 BLEU-4（3 个种子）；(b) 参数规模与验证 BLEU-4（seed 42）}
+    \label{fig:ablation}
+\end{figure}
+
+\subsection{可视化}
+\label{sec:vis}
+
+\textbf{梯度范数}（图~\ref{fig:grad}）。第一个 epoch 中，R0、R1、R2 的平均梯度范数分别为 11.8、9.4、9.1，T0 只有 1.44。以 1.0 为阈值，R0 和 R1 每一步都被裁剪，R2 有 60\% 的步数被裁剪，T0 只有 4.6\%，而且几乎都在 warmup 阶段。LSTM 的权重在约 15 个时间步上反复使用，梯度层层累加，内部又没有 LayerNorm 控制数值大小。RNN 几乎一直被裁剪，每步的更新幅度实际上由学习率决定，这解释了它为什么对学习率更敏感（极差 3.2 分，T0 为 1.6 分）。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.66\textwidth]{outputs/figures/fig4_grad_norm.png}
+    \caption{(a) 每一步裁剪前的梯度范数（对数坐标，seed 42）；(b) 每个 epoch 中触发裁剪的步数比例}
+    \label{fig:grad}
+\end{figure}
+
+\textbf{注意力热力图}（图~\ref{fig:attn}）。测试集第 0 句是一个动词在句末的关系从句。前半句 “A man in an orange hat” 两个模型都逐词对齐；到了动词，T1 生成 “looking” 时注意力跳过中间 6 个子词，落在句末动词的子词 “rt” 上，R1 的注意力则分散在 “etwas an” 附近，漏掉了动词。右侧小图中，T1 第一层的注意力较分散（平均熵 1.95），第二、三层集中得多（约 1.0），对齐是逐层细化的。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{outputs/figures/fig9_attention_compare.png}
+    \caption{测试集第 0 句：(a) R1 的注意力；(b) T1 最后一层交叉注意力（8 个头的平均）；右侧为部分层、部分头的注意力}
+    \label{fig:attn}
+\end{figure}
+
+
+
+% ==========================================
+\section{实验总结}
+% ==========================================
+
+在相同参数预算下，Transformer 明显优于不带注意力的 RNN（测试 BLEU-4 40.94 对 30.73），而加上 Luong 注意力的 RNN 质量最好（41.97，BERTScore 0.8756）；Transformer 训练快，但推理慢、过拟合早、依赖 warmup，两者的优劣还会随规模变化。不足之处是解码设置只在一个种子上选择、Transformer 解码没有 KV 缓存。最大的体会是，很多“常识”要加上条件才成立：“Transformer 比 RNN 强”在本实验的规模下不成立，“对学习率敏感”准确地说是对训练初期敏感，“beam 越大越好”也要加长度惩罚才成立。只有用对照实验检验，才知道一个说法在什么条件下成立。
+
+% ==========================================
+% 参考文献
+% ==========================================
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{sutskever2014} Sutskever I, Vinyals O, Le Q V. Sequence to Sequence Learning with Neural Networks. NeurIPS, 2014.
+\bibitem{cho2014} Cho K, et al. Learning Phrase Representations using RNN Encoder-Decoder. EMNLP, 2014.
+\bibitem{bahdanau2015} Bahdanau D, Cho K, Bengio Y. Neural Machine Translation by Jointly Learning to Align and Translate. ICLR, 2015.
+\bibitem{luong2015} Luong M T, Pham H, Manning C D. Effective Approaches to Attention-based NMT. EMNLP, 2015.
+\bibitem{vaswani2017attention} Vaswani A, Shazeer N, Parmar N, et al. Attention Is All You Need. NeurIPS, 2017.
+\bibitem{wu2016gnmt} Wu Y, et al. Google's Neural Machine Translation System. arXiv:1609.08144, 2016.
+\bibitem{szegedy2016} Szegedy C, et al. Rethinking the Inception Architecture for Computer Vision. CVPR, 2016.
+\bibitem{xiong2020} Xiong R, et al. On Layer Normalization in the Transformer Architecture. ICML, 2020.
+\bibitem{su2021roformer} Su J, et al. RoFormer: Enhanced Transformer with Rotary Position Embedding. arXiv, 2021.
+\bibitem{sennrich2016bpe} Sennrich R, Haddow B, Birch A. Neural Machine Translation of Rare Words with Subword Units. ACL, 2016.
+\end{thebibliography}
+
+\end{document}

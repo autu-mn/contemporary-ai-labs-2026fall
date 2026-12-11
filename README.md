@@ -1,6 +1,6 @@
 # 实验四：Seq2Seq（Multi30k 德译英，RNN vs Transformer）
 
-在约 7.6M 参数的同等预算下，实现并对比 RNN Seq2Seq（无注意力 / Bahdanau / Luong）与 Transformer（`nn.Transformer` 版和自实现版）。测试集统一用 BLEU-1/2/4、ROUGE-L、BERTScore（`microsoft/deberta-large-mnli`，默认参数）评估。实验报告见 `report.pdf`（Markdown 源稿为仓库中的 `report.md`）。
+在约 7.6M 参数的同等预算下，实现并对比 RNN Seq2Seq（无注意力 / Bahdanau / Luong）与 Transformer（`nn.Transformer` 版和自实现版）。测试集统一用 BLEU-1/2/4、ROUGE-L、BERTScore（`microsoft/deberta-large-mnli`，默认参数）评估。实验报告见 `report.pdf`，源文件为按课程模板编写的 `report.tex`，可用 `bash code/scripts/build_tex.sh` 编译（需要 xelatex 或 tectonic）。
 
 ## 1. 环境
 
