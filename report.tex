@@ -113,6 +113,13 @@
 % ==========================================
 \begin{document}
 
+\fancypagestyle{firstpage}{%
+    \fancyhf{}
+    \fancyhead[C]{实验报告\quad\href{https://github.com/autu-mn/contemporary-ai-labs-2026fall}{仓库链接}}
+    \fancyfoot[C]{\thepage}%
+}
+\thispagestyle{firstpage}
+
 % ==========================================
 % 报告标题与基本信息
 % ==========================================
@@ -169,7 +176,7 @@
 
 训练集有 29000 个句对，德语平均 11.1 个词，英语平均 11.9 个词；验证集 1014 句，测试集 1000 句，原有划分保持不变。预处理时，先对文本做 NFC 规范化并去掉首尾空白，保留大小写。
 
-德语复合词很多，若按整词建表，验证集中有 4.6\% 的德语词在训练集里没有出现过。因此我只用训练集训练了一个德英共享的 SentencePiece BPE 子词表\cite{sennrich2016bpe}。切分后，验证集中不再有未登录符号。训练时按句子长度分桶组成 batch，以减少 padding。
+德语复合词很多，若按整词建表，验证集中有 4.6\% 的德语词在训练集里没有出现过。因此我只用训练集训练了一个德英共享的 SentencePiece BPE 子词表。切分后，验证集中不再有未登录符号。训练时按句子长度分桶组成 batch，以减少 padding。
 
 表~\ref{tab:vocab} 比较了三种词表大小。从 8k 增大到 16k，总参数增加 27\%，T0 和 R2 的验证 BLEU-4 却分别下降 0.8 和 3 分，因为 16k 词表中有 63.6\% 的子词在训练集里出现不到 10 次，多出的嵌入几乎得不到训练。为了公平对比，统一采用 8k。
 
@@ -193,7 +200,7 @@
 \section{RNN Seq2Seq 模型}
 % ==========================================
 
-R0 是经典的 RNN 编码器-解码器\cite{cho2014,sutskever2014}。编码器是双向 LSTM，输出隐状态 $h_j=[\overrightarrow{h}_j;\overleftarrow{h}_j]$。两个方向的最后一个状态拼接成整句表示 $c$，经变换后作为解码器的初始状态 $s_0=\tanh(W_b c)$。解码器每一步都把 $c$ 和上一个词的嵌入一起输入 LSTM，输出分布为
+R0 是经典的 RNN 编码器-解码器。编码器是双向 LSTM，输出隐状态 $h_j=[\overrightarrow{h}_j;\overleftarrow{h}_j]$。两个方向的最后一个状态拼接成整句表示 $c$，经变换后作为解码器的初始状态 $s_0=\tanh(W_b c)$。解码器每一步都把 $c$ 和上一个词的嵌入一起输入 LSTM，输出分布为
 \begin{equation}
     p(y_t\mid y_{<t},x)=\mathrm{softmax}\big(E\,\tanh(W_o[s_t;c;Ey_{t-1}])+b\big),
 \end{equation}
@@ -214,7 +221,7 @@ R0 是经典的 RNN 编码器-解码器\cite{cho2014,sutskever2014}。编码器�
 \section{Transformer Seq2Seq 模型}
 % ==========================================
 
-T0 直接使用 \texttt{nn.Transformer}\cite{vaswani2017attention}。输入嵌入乘以 $\sqrt{d}$ 后加上正弦位置编码。每层由多头注意力和前馈网络构成，每个子层后接残差连接和 LayerNorm，注意力的计算方式为
+T0 直接使用 \texttt{nn.Transformer}。输入嵌入乘以 $\sqrt{d}$ 后加上正弦位置编码。每层由多头注意力和前馈网络构成，每个子层后接残差连接和 LayerNorm，注意力的计算方式为
 \begin{equation}
     \mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(QK^\top/\sqrt{d_k}+M\right)V .
 \end{equation}
@@ -328,7 +335,7 @@ T0 收敛快，过拟合也来得早：图~\ref{fig:compare}(c) 中，T0 的验�
 
 两类模型最敏感的超参数不同。RNN 对 dropout 最敏感：R1 的 dropout 从 0.3 降到 0.1 后，验证 BLEU-4 掉了 5.2 分，最佳 epoch 从第 30 个左右提前到第 9 个，过拟合非常明显。在有 warmup 的情况下，T0 的学习率从 $7\times10^{-4}$ 调到 $2\times10^{-3}$，结果波动不到 0.5 分，比 RNN 还稳定；但去掉 warmup 后，训练会直接崩溃（\ref{sec:variants}~节）。所以更准确的说法是：Transformer 对训练初期的学习率敏感。
 
-label smoothing\cite{szegedy2016} 对所有模型都有效，但方式不同：对 R2，它让验证交叉熵从 2.058 降到 1.784，BLEU-4 提高 1.8 分；对 T0，验证交叉熵几乎不变（1.731），BLEU-4 却提高 0.8 分，可见验证损失不能代替 BLEU 来选模型。网络形状方面，带注意力的 R1、R2 改成更窄的 2 层后分别提升 0.6 和 2.0 分，没有注意力的 R0 改成 2 层反而下降 1.1 分，因为它的瓶颈在定长向量上。
+label smoothing 对所有模型都有效，但方式不同：对 R2，它让验证交叉熵从 2.058 降到 1.784，BLEU-4 提高 1.8 分；对 T0，验证交叉熵几乎不变（1.731），BLEU-4 却提高 0.8 分，可见验证损失不能代替 BLEU 来选模型。网络形状方面，带注意力的 R1、R2 改成更窄的 2 层后分别提升 0.6 和 2.0 分，没有注意力的 R0 改成 2 层反而下降 1.1 分，因为它的瓶颈在定长向量上。
 
 % ==========================================
 \section{两种模型的优劣分析}
@@ -425,7 +432,7 @@ T1 从零实现了位置编码、多头注意力、前馈网络、残差连接�
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.66\textwidth]{outputs/figures/fig4_grad_norm.png}
+    \includegraphics[width=0.72\textwidth]{outputs/figures/fig4_grad_norm.png}
     \caption{(a) 每一步裁剪前的梯度范数（对数坐标，seed 42）；(b) 每个 epoch 中触发裁剪的步数比例}
     \label{fig:grad}
 \end{figure}
@@ -434,7 +441,7 @@ T1 从零实现了位置编码、多头注意力、前馈网络、残差连接�
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.62\textwidth]{outputs/figures/fig9_attention_compare.png}
+    \includegraphics[width=0.70\textwidth]{outputs/figures/fig9_attention_compare.png}
     \caption{测试集第 0 句：(a) R1 的注意力；(b) T1 最后一层交叉注意力（8 个头的平均）；右侧为部分层、部分头的注意力}
     \label{fig:attn}
 \end{figure}
@@ -453,16 +460,11 @@ T1 从零实现了位置编码、多头注意力、前馈网络、残差连接�
 \begin{thebibliography}{99}
 \footnotesize
 \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
-\bibitem{sutskever2014} Sutskever I, Vinyals O, Le Q V. Sequence to Sequence Learning with Neural Networks. NeurIPS, 2014.
-\bibitem{cho2014} Cho K, et al. Learning Phrase Representations using RNN Encoder-Decoder. EMNLP, 2014.
 \bibitem{bahdanau2015} Bahdanau D, Cho K, Bengio Y. Neural Machine Translation by Jointly Learning to Align and Translate. ICLR, 2015.
 \bibitem{luong2015} Luong M T, Pham H, Manning C D. Effective Approaches to Attention-based NMT. EMNLP, 2015.
-\bibitem{vaswani2017attention} Vaswani A, Shazeer N, Parmar N, et al. Attention Is All You Need. NeurIPS, 2017.
 \bibitem{wu2016gnmt} Wu Y, et al. Google's Neural Machine Translation System. arXiv:1609.08144, 2016.
-\bibitem{szegedy2016} Szegedy C, et al. Rethinking the Inception Architecture for Computer Vision. CVPR, 2016.
 \bibitem{xiong2020} Xiong R, et al. On Layer Normalization in the Transformer Architecture. ICML, 2020.
 \bibitem{su2021roformer} Su J, et al. RoFormer: Enhanced Transformer with Rotary Position Embedding. arXiv, 2021.
-\bibitem{sennrich2016bpe} Sennrich R, Haddow B, Birch A. Neural Machine Translation of Rare Words with Subword Units. ACL, 2016.
 \end{thebibliography}
 
 \end{document}
